@@ -2425,9 +2425,16 @@
 
             document.getElementById('owner-backup-bar').classList.toggle('hidden', !state.isOwner);
             document.getElementById('guest-viral-cta').classList.toggle('hidden', state.isOwner);
+
+            // Bloquear que el dueño se deje deseos a sí mismo
+            const btnDejarDeseo = document.getElementById('btn-open-wish-modal') || document.getElementById('btn-add-wish') || document.querySelector('[data-action="add-wish"]');
+            if (btnDejarDeseo) {
+                btnDejarDeseo.style.display = state.isOwner ? 'none' : '';
+            }
         }
 
         function openAddWishModal() {
+            if (state.isOwner) return;
             document.getElementById('form-add-wish').reset();
             document.getElementById('input-wish-author').disabled = false;
             document.getElementById('wish-char-count').textContent = '0';
@@ -2607,7 +2614,7 @@
 
                 document.getElementById('form-add-wish').addEventListener('submit', async (e) => {
                     e.preventDefault();
-                    if (!state.currentSpace || !db) return;
+                    if (state.isOwner || !state.currentSpace || !db) return;
                     const isAnon = document.getElementById('input-wish-anon').checked;
                     const author = isAnon ? t('labelWishAnon') : (document.getElementById('input-wish-author').value.trim() || t('labelWishAnon'));
                     const message = document.getElementById('input-wish-message').value.trim();
