@@ -1,0 +1,338 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Los Deseos de 2027 — Experiencias 3D de Año Nuevo</title>
+    <meta name="description" content="Crea tu espacio 3D de Año Nuevo 2027 (Uvas, Gala o Pirotecnia), recibe deseos secretos de tus amigos y ábrelos en las campanadas.">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Three.js r128 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Google Fonts: Playfair Display & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            color: #f8fafc;
+            background: #070510;
+            touch-action: manipulation;
+        }
+        .font-serif-display {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Ambientes visuales dinámicos por tema */
+        body.theme-uvas {
+            background: radial-gradient(circle at 50% 0%, #2e1065 0%, #130726 52%, #05020a 100%);
+        }
+        body.theme-gala {
+            background: radial-gradient(circle at 50% 0%, #3b2a0a 0%, #140f05 52%, #050402 100%);
+        }
+        body.theme-pirotecnia {
+            background: radial-gradient(circle at 20% 0%, #311042 0%, #0b1636 45%, #030612 100%);
+        }
+
+        /* Tarjetas Glassmorphism */
+        .glass-card {
+            background: rgba(12, 10, 22, 0.76);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 24px 50px -18px rgba(0, 0, 0, 0.78);
+        }
+        body.theme-uvas .glass-card { border-color: rgba(192, 132, 252, 0.28); }
+        body.theme-gala .glass-card { border-color: rgba(251, 191, 36, 0.32); }
+        body.theme-pirotecnia .glass-card { border-color: rgba(56, 189, 248, 0.32); }
+
+        /* Escenario 3D: pointer-events blindado */
+        #three-container {
+            position: relative;
+            width: 100%;
+            height: 440px;
+            min-height: 360px;
+            cursor: grab;
+            touch-action: none;
+            pointer-events: none;
+        }
+        #three-container.interactive-3d {
+            pointer-events: auto;
+        }
+        #three-container:active { cursor: grabbing; }
+        #three-container canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border-radius: 1.5rem;
+        }
+        @media (min-width: 768px) {
+            #three-container { height: 530px; }
+        }
+
+        /* Flash overlay para apertura de Uvas */
+        #flash-overlay {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle, rgba(255,255,255,0.98) 0%, rgba(253,224,71,0.55) 45%, rgba(192,132,252,0.4) 70%, transparent 100%);
+            pointer-events: none;
+            opacity: 0;
+            z-index: 80;
+            transition: opacity 0.45s ease-out;
+        }
+        #flash-overlay.active {
+            opacity: 1;
+            transition: opacity 0.07s ease-in;
+        }
+
+        /* Tooltip flotante 3D */
+        #obj-tooltip {
+            position: fixed;
+            pointer-events: none;
+            z-index: 45;
+            transform: translate(-50%, -125%);
+            transition: opacity 0.15s ease;
+        }
+
+        /* Botón principal dorado */
+        .btn-gold {
+            background: linear-gradient(135deg, #fde047 0%, #f59e0b 55%, #d97706 100%);
+            color: #140f05;
+            box-shadow: 0 10px 25px -8px rgba(245, 158, 11, 0.55);
+        }
+        .btn-gold:hover { filter: brightness(1.08); }
+
+        /* Animaciones */
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.92) translateY(10px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-pop { animation: popIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+        @keyframes shakeSubtle {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-7px); }
+            40% { transform: translateX(7px); }
+            60% { transform: translateX(-5px); }
+            80% { transform: translateX(5px); }
+        }
+        .animate-shake { animation: shakeSubtle 0.42s ease-in-out; }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); }
+        ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.22); border-radius: 999px; }
+    </style>
+</head>
+<body class="theme-uvas min-h-screen flex flex-col relative selection:bg-amber-400/30 selection:text-amber-200">
+
+    <!-- Destello luminoso (Flash al abrir una uva) -->
+    <div id="flash-overlay"></div>
+
+    <!-- Notificaciones Toast (sin alert()) -->
+    <div id="toast-container" class="fixed top-4 right-4 z-[90] flex flex-col gap-2 max-w-sm w-[calc(100%-2rem)] pointer-events-none"></div>
+
+    <!-- Tooltip flotante 3D -->
+    <div id="obj-tooltip" class="hidden opacity-0 px-3 py-1.5 rounded-xl bg-slate-950/90 border border-white/20 text-xs text-white shadow-xl backdrop-blur-md whitespace-nowrap">
+        <span id="tooltip-icon" class="mr-1">🍇</span>
+        <span id="tooltip-sender" class="font-semibold"></span>
+        <span id="tooltip-status" class="ml-1.5 text-[10px] text-amber-300">🔒</span>
+    </div>
+
+    <!-- ============================================== -->
+    <!-- BARRA SUPERIOR (Z-50 SIEMPRE ACCESIBLE)        -->
+    <!-- ============================================== -->
+    <header class="relative z-50 w-full max-w-6xl mx-auto px-4 pt-4 pb-2 flex flex-wrap items-center justify-between gap-2.5">
+        <button id="btn-go-home" type="button" class="flex items-center gap-2.5 group focus:outline-none">
+            <span class="text-2xl sm:text-3xl filter drop-shadow-md group-hover:scale-110 transition-transform">✨</span>
+            <div class="text-left">
+                <h1 id="brand-header-title" class="font-serif-display text-lg sm:text-xl font-bold tracking-wide bg-gradient-to-r from-amber-200 via-yellow-300 to-purple-300 bg-clip-text text-transparent">
+                    Los Deseos de 2027
+                </h1>
+                <p id="brand-header-sub" class="text-[11px] text-slate-400 -mt-0.5 hidden sm:block">Experiencias 3D de Año Nuevo</p>
+            </div>
+        </button>
+
+        <!-- Cuenta regresiva compacta -->
+        <div class="hidden lg:flex items-center gap-2 px-3.5 py-1.5 rounded-2xl bg-black/40 border border-white/10 text-xs">
+            <span class="text-amber-300 font-semibold">⏳ 2027:</span>
+            <span id="top-countdown" class="font-mono text-white font-bold">00d 00h 00m 00s</span>
+        </div>
+
+        <div class="flex items-center gap-1.5 sm:gap-2">
+            <!-- Selector de Idioma ES | EN -->
+            <div class="flex items-center rounded-2xl bg-black/45 border border-white/15 p-0.5 text-xs font-bold" role="group" aria-label="Language">
+                <button id="btn-lang-es" type="button" class="px-2.5 py-1.5 rounded-xl bg-amber-400 text-slate-950 transition-all">ES</button>
+                <button id="btn-lang-en" type="button" class="px-2.5 py-1.5 rounded-xl text-slate-300 hover:text-white transition-all">EN</button>
+            </div>
+
+            <!-- Botón Música ON/OFF -->
+            <button id="btn-toggle-music" type="button"
+                class="px-2.5 sm:px-3 py-2 rounded-2xl bg-white/10 hover:bg-white/15 border border-amber-300/35 text-xs sm:text-sm font-medium text-amber-100 flex items-center gap-1.5 transition-all active:scale-95">
+                <span id="music-icon">🎵</span>
+                <span id="music-label" class="hidden sm:inline">Música: ON</span>
+            </button>
+
+            <!-- Botón Apoya al creador -->
+            <button id="btn-open-donate" type="button"
+                class="btn-gold px-3 sm:px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-all active:scale-95">
+                <span>🥂</span>
+                <span id="btn-donate-top-text">Apoya al creador</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ============================================== -->
+    <!-- CONTENEDOR PRINCIPAL                           -->
+    <!-- ============================================== -->
+    <main class="relative z-20 flex-1 w-full max-w-6xl mx-auto px-4 py-3 flex flex-col">
+
+        <!-- Banner de error detallado de Firebase -->
+        <div id="firebase-error-banner" class="hidden mb-4 p-4 rounded-2xl bg-rose-950/90 border border-rose-400/50 text-rose-100 text-xs sm:text-sm shadow-xl flex items-start justify-between gap-3 animate-pop">
+            <div class="flex items-start gap-2.5">
+                <span class="text-lg shrink-0">⚠️</span>
+                <div>
+                    <div id="error-banner-title" class="font-bold text-rose-200 mb-0.5">Aviso de conexión</div>
+                    <p id="firebase-error-banner-text" class="text-rose-100/90 leading-relaxed"></p>
+                </div>
+            </div>
+            <button id="btn-close-error-banner" type="button" class="text-rose-300 hover:text-white p-1 rounded-lg hover:bg-white/10 shrink-0">✕</button>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- VISTA 1: INICIO (CREAR / MI ESPACIO / ENTRAR)  -->
+        <!-- ============================================== -->
+        <section id="view-home" class="flex-1 flex flex-col justify-center items-center py-4">
+            <div class="text-center max-w-2xl mx-auto mb-6">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-amber-400/30 text-amber-200 text-xs font-medium mb-3">
+                    <span>🔒</span>
+                    <span id="home-seal-pill">Sellado hasta el 1 de enero de 2027 · 00:00:01</span>
+                </div>
+                <h2 id="home-dynamic-title" class="font-serif-display text-3xl sm:text-5xl font-bold text-white leading-tight mb-3">
+                    Los Deseos de <span class="bg-gradient-to-r from-amber-300 via-yellow-200 to-purple-300 bg-clip-text text-transparent">2027</span>
+                </h2>
+                <p id="home-hero-desc" class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                    Elige tu escenario 3D, compártelo en tus Historias o WhatsApp y guarda los mensajes secretos de tus amigos y familia hasta las campanadas.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 w-full max-w-4xl">
+
+                <!-- TARJETA A: CREAR ESPACIO O ESPACIO ACTIVO (LÍMITE 1 POR DISPOSITIVO) -->
+                <div class="glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+                    <!-- Sub-bloque 1: Formulario de creación -->
+                    <div id="create-space-panel">
+                        <div class="flex items-center gap-3 mb-5">
+                            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-purple-500/30 to-amber-500/30 border border-amber-300/30 flex items-center justify-center text-2xl">
+                                ✨
+                            </div>
+                            <div>
+                                <h3 id="create-card-title" class="text-lg font-bold text-white">Crear mi espacio 2027</h3>
+                                <p id="create-card-sub" class="text-xs text-slate-400">Sin contraseñas ni PIN · 1 espacio por dispositivo</p>
+                            </div>
+                        </div>
+
+                        <form id="form-create-space" class="space-y-4">
+                            <!-- Foto opcional + Nombre -->
+                            <div class="flex items-center gap-3">
+                                <label for="photoInput" class="relative cursor-pointer group shrink-0 block">
+                                    <div id="photo-preview-box" class="w-16 h-16 rounded-2xl bg-black/40 border border-dashed border-amber-400/60 flex flex-col items-center justify-center overflow-hidden group-hover:border-amber-300 transition-colors">
+                                        <span class="text-xl">📷</span>
+                                        <span id="photo-label-text" class="text-[9px] text-slate-300 mt-0.5">Tu foto</span>
+                                    </div>
+                                </label>
+                                <input id="photoInput" type="file" accept="image/*" class="sr-only">
+
+                                <div class="flex-1">
+                                    <label id="label-owner-name" for="input-owner-name" class="block text-xs font-medium text-slate-300 mb-1.5">Tu nombre o apodo</label>
+                                    <input id="input-owner-name" type="text" maxlength="26" required autocomplete="name" placeholder="Ej. Ernesto, Sofía, Familia Ruiz..."
+                                        class="w-full px-4 py-3 rounded-2xl bg-black/40 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 transition-colors text-sm">
+                                </div>
+                            </div>
+
+                            <!-- Selector de los 3 escenarios 3D -->
+                            <div>
+                                <label id="label-choose-theme" class="block text-xs font-medium text-slate-300 mb-2">Elige tu escenario 3D</label>
+                                <div class="grid grid-cols-3 gap-2" id="theme-selector">
+                                    <button type="button" data-theme="uvas" class="theme-option p-2.5 rounded-2xl border border-amber-400 bg-amber-400/20 text-center transition-all">
+                                        <div class="text-2xl mb-1">🍇</div>
+                                        <div id="theme-name-uvas" class="text-xs font-bold text-white">Uvas</div>
+                                        <div id="theme-sub-uvas" class="text-[10px] text-purple-200/80 leading-tight mt-0.5">Ambiente morado</div>
+                                    </button>
+                                    <button type="button" data-theme="gala" class="theme-option p-2.5 rounded-2xl border border-white/10 bg-white/5 hover:bg-white/10 text-center transition-all">
+                                        <div class="text-2xl mb-1">🥂</div>
+                                        <div id="theme-name-gala" class="text-xs font-bold text-white">Gala</div>
+                                        <div id="theme-sub-gala" class="text-[10px] text-amber-200/80 leading-tight mt-0.5">Bandeja dorada</div>
+                                    </button>
+                                    <button type="button" data-theme="pirotecnia" class="theme-option p-2.5 rounded-2xl border border-white/10 bg-white/5 hover:bg-white/10 text-center transition-all">
+                                        <div class="text-2xl mb-1">🎆</div>
+                                        <div id="theme-name-piro" class="text-xs font-bold text-white">Pirotecnia</div>
+                                        <div id="theme-sub-piro" class="text-[10px] text-sky-200/80 leading-tight mt-0.5">Mesa de festejo</div>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <button id="btn-submit-create" type="submit"
+                                class="btn-gold w-full py-3.5 px-5 rounded-2xl font-bold text-sm active:scale-[0.99] transition-all flex items-center justify-center gap-2">
+                                <span>🚀</span>
+                                <span id="btn-create-text">Crear mi espacio 3D</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Sub-bloque 2: Tarjeta de espacio ya activo (Límite 1 por dispositivo) -->
+                    <div id="active-space-panel" class="hidden flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-xs font-semibold mb-4">
+                                <span>👑</span>
+                                <span id="active-space-badge">Ya tienes tu espacio activo</span>
+                            </div>
+
+                            <div class="flex items-center gap-3.5 mb-5 p-3.5 rounded-2xl bg-white/5 border border-white/10">
+                                <div id="active-space-avatar" class="w-14 h-14 rounded-2xl bg-purple-500/30 border border-amber-300/40 flex items-center justify-center overflow-hidden text-2xl shrink-0">
+                                    🍇
+                                </div>
+                                <div class="min-w-0">
+                                    <h3 id="active-space-title" class="font-serif-display text-xl font-bold text-white truncate">Los Deseos de ...</h3>
+                                    <div id="active-space-meta" class="text-xs font-mono text-amber-300 mt-0.5">UVAS-0000</div>
+                                </div>
+                            </div>
+
+                            <p id="active-space-desc" class="text-xs text-slate-300 leading-relaxed mb-5">
+                                Para mantener todo ordenado, cada dispositivo tiene 1 espacio propio. Entra al tuyo para ver tus deseos o compártelo para recibir más.
+                            </p>
+                        </div>
+
+                        <div class="flex flex-col gap-2.5">
+                            <button id="btn-enter-my-space" type="button"
+                                class="btn-gold w-full py-3.5 px-5 rounded-2xl font-bold text-sm active:scale-[0.99] transition-all flex items-center justify-center gap-2">
+                                <span>✨</span>
+                                <span id="btn-enter-my-space-text">Entrar a mi espacio</span>
+                            </button>
+                            <button id="btn-share-my-space-home" type="button"
+                                class="w-full py-3 px-5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-sm transition-all flex items-center justify-center gap-2">
+                                <span>📤</span>
+                                <span id="btn-share-my-space-text">Compartir</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TARJETA B: ENTRAR A UN ESPACIO (CÓDIGO PÚBLICO O ENLACE PRIVADO) -->
+                <div class="glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-5">
+                            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-500/30 to-purple-500/30 border border-sky-300/30 flex items-center justify-center text-2xl">
+                                🔎
+                            </div>
+                            <div>
+                                <h3 id="join-card-title" class="text-lg font-bold text-white">Entrar a un espacio</h3>
+                                <p id="join-card-sub" class="text-xs text-slate-400">Usa un código público o tu enlace privado de dueño</p>
+                            </div>
+                        </div>
+
+                        
