@@ -333,3 +333,2388 @@
                                 <p id="join-card-sub" class="text-xs text-slate-400">Usa un código público o tu enlace privado de dueño</p>
                             </div>
                         </div>
+
+                        <form id="form-join-space" class="space-y-4">
+                            <div>
+                                <label id="label-join-code" for="input-join-code" class="block text-xs font-medium text-slate-300 mb-1.5">Código o enlace del espacio</label>
+                                <input id="input-join-code" type="text" required placeholder="Ej. UVAS-4821 o pega tu enlace privado..."
+                                    class="w-full px-4 py-3 rounded-2xl bg-black/40 border border-white/15 text-white font-mono placeholder-slate-500 focus:outline-none focus:border-amber-400 transition-colors text-sm">
+                            </div>
+                            <button id="btn-join-submit" type="submit"
+                                class="w-full py-3.5 px-5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-sm transition-all active:scale-[0.99]">
+                                Entrar ahora →
+                            </button>
+                        </form>
+                    </div>
+
+                    <div id="join-card-tip" class="mt-6 pt-5 border-t border-white/10 text-xs text-slate-400 leading-relaxed">
+                        💡 <strong class="text-slate-200">Acceso inteligente:</strong> Pega un código (<span class="font-mono text-amber-300">UVAS-XXXX</span>) para entrar como invitado, o pega tu <strong>enlace privado de respaldo</strong> para recuperar el modo Dueño en otro dispositivo.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- VISTA 2: ESCENARIO 3D DEL ESPACIO              -->
+        <!-- ============================================== -->
+        <section id="view-space" class="hidden flex-1 flex flex-col gap-4">
+
+            <!-- Cabecera del espacio + Cuenta regresiva -->
+            <div class="glass-card rounded-3xl p-4 sm:p-5">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div class="flex items-center gap-3.5">
+                        <div id="space-avatar" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-purple-500/40 to-amber-500/40 border-2 border-amber-300/50 flex items-center justify-center overflow-hidden shrink-0 shadow-lg text-2xl font-bold text-white">
+                            🍇
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2 mb-1">
+                                <span id="space-code-badge" class="px-2.5 py-0.5 rounded-full bg-amber-400/15 border border-amber-400/35 text-amber-300 font-mono text-xs font-semibold tracking-wider">
+                                    UVAS-0000
+                                </span>
+                                <span id="space-role-badge" class="px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-slate-200 text-xs">
+                                    🔒 Sellado hasta 2027
+                                </span>
+                            </div>
+                            <h2 id="space-title" class="font-serif-display text-2xl sm:text-3xl font-bold text-white leading-tight">
+                                Los Deseos de ...
+                            </h2>
+                            <p id="space-subtitle" class="text-xs sm:text-sm text-slate-300 mt-0.5">
+                                0 deseos recibidos para 2027
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Cuenta regresiva estricta a 2027-01-01 00:00:01 -->
+                    <div class="flex flex-col items-start lg:items-end">
+                        <span id="countdown-label" class="text-[11px] uppercase tracking-wider text-amber-300 font-semibold mb-1.5">
+                            ⏳ Apertura: 1 Ene 2027 · 00:00:01
+                        </span>
+                        <div class="flex items-center gap-1.5 sm:gap-2">
+                            <div class="bg-black/45 border border-white/15 rounded-xl px-2.5 py-1.5 text-center min-w-[48px]">
+                                <div id="cd-days" class="text-base sm:text-lg font-bold text-white font-mono leading-none">00</div>
+                                <div id="cd-label-days" class="text-[9px] text-slate-400 uppercase mt-0.5">Días</div>
+                            </div>
+                            <span class="text-amber-400/60 font-bold">:</span>
+                            <div class="bg-black/45 border border-white/15 rounded-xl px-2.5 py-1.5 text-center min-w-[48px]">
+                                <div id="cd-hours" class="text-base sm:text-lg font-bold text-white font-mono leading-none">00</div>
+                                <div id="cd-label-hours" class="text-[9px] text-slate-400 uppercase mt-0.5">Hrs</div>
+                            </div>
+                            <span class="text-amber-400/60 font-bold">:</span>
+                            <div class="bg-black/45 border border-white/15 rounded-xl px-2.5 py-1.5 text-center min-w-[48px]">
+                                <div id="cd-mins" class="text-base sm:text-lg font-bold text-white font-mono leading-none">00</div>
+                                <div id="cd-label-mins" class="text-[9px] text-slate-400 uppercase mt-0.5">Min</div>
+                            </div>
+                            <span class="text-amber-400/60 font-bold">:</span>
+                            <div class="bg-black/45 border border-white/15 rounded-xl px-2.5 py-1.5 text-center min-w-[48px]">
+                                <div id="cd-secs" class="text-base sm:text-lg font-bold text-amber-300 font-mono leading-none">00</div>
+                                <div id="cd-label-secs" class="text-[9px] text-slate-400 uppercase mt-0.5">Seg</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Barra de acciones -->
+                <div class="flex flex-wrap items-center gap-2.5 mt-4 pt-4 border-t border-white/10">
+                    <button id="btn-open-wish-modal" type="button"
+                        class="btn-gold flex-1 sm:flex-none py-2.5 px-5 rounded-2xl font-bold text-sm active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+                        <span>✍️</span>
+                        <span id="btn-add-wish-text">Dejar un deseo</span>
+                    </button>
+
+                    <button id="btn-open-share-modal" type="button"
+                        class="flex-1 sm:flex-none py-2.5 px-4 rounded-2xl bg-gradient-to-r from-fuchsia-600/40 to-amber-500/35 hover:from-fuchsia-600/55 hover:to-amber-500/50 border border-amber-300/40 text-white font-semibold text-sm transition-all flex items-center justify-center gap-1.5">
+                        <span>📤</span>
+                        <span id="btn-share-space-text">Compartir</span>
+                    </button>
+                </div>
+
+                <!-- Botón destacado de Respaldo Privado (SOLO DUEÑO) -->
+                <div id="owner-backup-bar" class="hidden mt-3.5 p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-400/35 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                    <div class="flex items-start gap-2.5">
+                        <span class="text-lg shrink-0">🛡️</span>
+                        <div>
+                            <div id="owner-backup-title" class="text-xs sm:text-sm font-bold text-emerald-200">Tu llave privada de respaldo</div>
+                            <p id="owner-backup-note" class="text-[11px] text-slate-300 leading-relaxed">
+                                Envíatelo por WhatsApp o guárdalo en tus notas para poder abrir tus deseos en otro celular o computadora el 1 de enero.
+                            </p>
+                        </div>
+                    </div>
+                    <button id="btn-copy-private-direct" type="button"
+                        class="shrink-0 w-full sm:w-auto py-2 px-4 rounded-xl bg-emerald-500/25 hover:bg-emerald-500/40 border border-emerald-400/50 text-emerald-100 font-bold text-xs transition-all active:scale-95">
+                        🔑 <span id="btn-copy-private-direct-text">Copiar mi enlace privado (respaldo)</span>
+                    </button>
+                </div>
+
+                <!-- Banner viral para invitados -->
+                <div id="guest-viral-cta" class="hidden mt-4 p-3.5 rounded-2xl bg-gradient-to-r from-purple-600/25 via-amber-500/20 to-sky-500/25 border border-amber-300/35 flex flex-col sm:flex-row items-center justify-between gap-3">
+                    <div class="text-center sm:text-left">
+                        <div id="guest-cta-title" class="text-sm font-bold text-white">¿Quieres recibir deseos secretos para tu 2027?</div>
+                        <div id="guest-cta-sub" class="text-xs text-slate-300">Arma tu propio racimo de uvas, bandeja de gala o mesa de pirotecnia en 3D gratis.</div>
+                    </div>
+                    <button id="btn-guest-create-own" type="button"
+                        class="btn-gold shrink-0 py-2.5 px-5 rounded-2xl font-bold text-xs sm:text-sm active:scale-95 transition-all">
+                        ✨ <span id="btn-guest-create-text">Crea tu propio espacio 2027</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ESCENARIO 3D INTERACTIVO -->
+            <div class="glass-card rounded-3xl p-2 sm:p-3 relative overflow-hidden">
+                <div id="three-container"></div>
+                <div id="scene-hint" class="absolute bottom-4 left-1/2 -translate-x-1/2 pointer-events-none px-3.5 py-1.5 rounded-full bg-black/60 border border-white/15 backdrop-blur-md text-[11px] text-slate-200 whitespace-nowrap">
+                    👆 Arrastra para girar en 3D · Toca un deseo para inspeccionar
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- ============================================== -->
+    <!-- MODAL 1: DEJAR UN DESEO                        -->
+    <!-- ============================================== -->
+    <div id="modal-add-wish" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-card bg-slate-950/95 rounded-3xl max-w-md w-full p-6 animate-pop max-h-[92vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-4">
+                <h3 id="modal-wish-title" class="font-serif-display text-xl font-bold text-white">Deja un deseo para 2027</h3>
+                <button type="button" class="close-modal text-slate-400 hover:text-white p-1.5 rounded-xl hover:bg-white/10">✕</button>
+            </div>
+
+            <form id="form-add-wish" class="space-y-4">
+                <div>
+                    <label id="label-wish-icon" class="block text-xs font-medium text-slate-300 mb-2">Elige un amuleto de buena suerte</label>
+                    <div id="wish-icon-grid" class="grid grid-cols-4 gap-2"></div>
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label id="label-wish-author" for="input-wish-author" class="text-xs font-medium text-slate-300">Tu nombre</label>
+                        <label class="flex items-center gap-1.5 text-xs text-slate-400 cursor-pointer">
+                            <input id="input-wish-anon" type="checkbox" class="rounded bg-black/40 border-white/20 text-amber-400">
+                            <span id="label-wish-anon">Anónimo</span>
+                        </label>
+                    </div>
+                    <input id="input-wish-author" type="text" maxlength="24" placeholder="Ej. Tu amigo Carlos"
+                        class="w-full px-4 py-2.5 rounded-2xl bg-black/40 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 text-sm">
+                </div>
+
+                <div>
+                    <label id="label-wish-message" for="input-wish-message" class="block text-xs font-medium text-slate-300 mb-1.5">Tu deseo secreto para 2027</label>
+                    <textarea id="input-wish-message" rows="4" maxlength="320" required placeholder="Escribe tus mejores deseos para que los lea el 1 de enero..."
+                        class="w-full px-4 py-3 rounded-2xl bg-black/40 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 text-sm resize-none"></textarea>
+                    <div class="text-right text-[11px] text-slate-500 mt-1"><span id="wish-char-count">0</span>/320</div>
+                </div>
+
+                <button id="btn-submit-wish" type="submit" class="btn-gold w-full py-3.5 rounded-2xl font-bold text-sm">
+                    ✨ Enviar deseo al 2027
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ============================================== -->
+    <!-- MODAL 2: DESEO SELLADO (ANTES DE 2027)         -->
+    <!-- ============================================== -->
+    <div id="modal-sealed-wish" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+        <div id="sealed-card" class="glass-card bg-gradient-to-b from-slate-900/95 to-purple-950/95 border-amber-400/40 rounded-3xl max-w-md w-full p-6 sm:p-7 text-center relative">
+            <button type="button" class="close-modal absolute top-4 right-4 text-slate-400 hover:text-white p-1.5 rounded-xl hover:bg-white/10">✕</button>
+            <div class="w-16 h-16 mx-auto mb-3 rounded-full bg-amber-400/15 border border-amber-400/40 flex items-center justify-center text-3xl shadow-lg">🔒</div>
+            <div id="sealed-title-label" class="text-xs uppercase tracking-widest text-amber-300 font-semibold mb-1">Deseo Sellado</div>
+            <h4 id="sealed-wish-author" class="font-serif-display text-xl font-bold text-white mb-2">De: ...</h4>
+            <p id="sealed-desc-text" class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
+                Este mensaje permanece sellado hasta el <strong class="text-amber-200">1 de enero de 2027 a las 00:00:01</strong>. Nadie puede abrirlo antes de las campanadas.
+            </p>
+            <div class="p-3.5 rounded-2xl bg-black/45 border border-amber-400/25 mb-5">
+                <div id="sealed-remaining-label" class="text-[10px] uppercase tracking-widest text-slate-400 mb-1">Tiempo restante</div>
+                <div id="sealed-countdown-text" class="text-base sm:text-lg font-mono font-bold text-amber-300">00d 00h 00m 00s</div>
+            </div>
+            <button id="btn-sealed-ok" type="button" class="close-modal w-full py-3 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm">
+                Entendido, esperaré al 2027 ✨
+            </button>
+        </div>
+    </div>
+
+    <!-- ============================================== -->
+    <!-- MODAL 3: LEER DESEO (1 ENE 2027 - SOLO DUEÑO)  -->
+    <!-- ============================================== -->
+    <div id="modal-read-wish" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="glass-card bg-gradient-to-b from-slate-900/95 to-purple-950/95 border-amber-400/50 rounded-3xl max-w-md w-full p-6 sm:p-8 text-center relative animate-pop">
+            <button type="button" id="btn-close-read-x" class="absolute top-4 right-4 text-slate-400 hover:text-white p-1.5 rounded-xl hover:bg-white/10">✕</button>
+            <div id="read-wish-icon" class="text-5xl mb-3 filter drop-shadow-lg">🥂</div>
+            <div id="read-wish-kicker" class="text-xs uppercase tracking-widest text-amber-300 font-semibold mb-1">Deseo para tu 2027</div>
+            <h4 id="read-wish-author" class="font-serif-display text-xl font-bold text-white mb-4">De: ...</h4>
+            <div class="p-5 rounded-2xl bg-black/40 border border-amber-400/20 mb-5">
+                <p id="read-wish-message" class="text-slate-100 text-sm sm:text-base leading-relaxed whitespace-pre-wrap"></p>
+            </div>
+
+            <!-- Botón discreto solo para Pirotecnia ya abierta -->
+            <button type="button" id="btn-replay-rocket" class="hidden w-full mb-2.5 py-2.5 px-4 rounded-2xl bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/45 text-sky-100 font-semibold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5">
+                <span>🎇</span>
+                <span id="btn-replay-rocket-text">Repetir lanzamiento</span>
+            </button>
+
+            <button type="button" id="btn-close-read-main" class="btn-gold w-full py-3 rounded-2xl font-bold text-sm">
+                ✨ Cerrar y ¡Feliz 2027!
+            </button>
+        </div>
+    </div>
+
+    <!-- ============================================== -->
+    <!-- MODAL 4: COMPARTIR + TARJETA VIRAL 9:16        -->
+    <!-- ============================================== -->
+    <div id="modal-share" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="glass-card bg-slate-950/95 border-amber-400/40 rounded-3xl max-w-md w-full p-5 sm:p-6 animate-pop max-h-[94vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-4">
+                <h3 id="modal-share-title" class="font-serif-display text-xl font-bold text-white">Compartir espacio 2027</h3>
+                <button type="button" class="close-modal text-slate-400 hover:text-white p-1.5 rounded-xl hover:bg-white/10">✕</button>
+            </div>
+
+            <div class="space-y-2.5 mb-4">
+                <div class="p-3 rounded-2xl bg-white/5 border border-white/15 flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <div id="share-public-label" class="text-[10px] text-slate-400 uppercase tracking-wider">Enlace Público (Para tus amigos)</div>
+                        <div id="share-public-code" class="text-sm font-mono font-bold text-amber-300 truncate">UVAS-0000</div>
+                    </div>
+                    <button id="btn-share-copy-public" type="button" class="shrink-0 px-3 py-1.5 rounded-xl bg-amber-400/20 hover:bg-amber-400/35 text-amber-200 text-xs font-semibold">
+                        Copiar
+                    </button>
+                </div>
+
+                <a id="link-share-whatsapp" href="#" target="_blank" rel="noopener noreferrer"
+                    class="w-full py-3 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm flex items-center justify-center gap-2 transition-all">
+                    <span>💬</span>
+                    <span id="share-wa-text">Enviar por WhatsApp</span>
+                </a>
+
+                <div id="share-private-box" class="hidden p-3 rounded-2xl bg-emerald-500/10 border border-emerald-400/35 flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <div id="share-private-label" class="text-[10px] text-emerald-300 uppercase tracking-wider">🛡️ Enlace Privado de Respaldo (Solo tú)</div>
+                        <div id="share-private-sub" class="text-[11px] text-slate-300 truncate">Guárdalo por si cambias de celular</div>
+                    </div>
+                    <button id="btn-share-copy-private" type="button" class="shrink-0 px-3 py-1.5 rounded-xl bg-emerald-500/25 hover:bg-emerald-500/40 text-emerald-100 text-xs font-semibold">
+                        Copiar
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tarjeta Viral 9:16 -->
+            <div class="pt-4 border-t border-white/10">
+                <div id="share-story-label" class="text-xs font-bold text-amber-200 uppercase tracking-wider mb-2.5 text-center">📸 Tarjeta para Historias / Estados (9:16)</div>
+                <div class="rounded-2xl overflow-hidden border border-white/15 bg-black/40 mb-3 flex justify-center">
+                    <img id="story-preview-img" alt="2027 Story Card" class="max-h-[40vh] w-auto object-contain">
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <button id="btn-native-share-story" type="button" class="btn-gold py-2.5 px-3 rounded-2xl font-bold text-xs flex items-center justify-center gap-1.5">
+                        <span>📲</span><span id="btn-native-share-text">Compartir</span>
+                    </button>
+                    <button id="btn-download-story" type="button" class="py-2.5 px-3 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-xs flex items-center justify-center gap-1.5">
+                        <span>⬇️</span><span id="btn-download-story-text">Descargar PNG</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================== -->
+    <!-- MODAL 5: APOYA AL CREADOR (SOLO PAYPAL)        -->
+    <!-- ============================================== -->
+    <div id="modal-donate" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="glass-card bg-slate-950/95 border-amber-400/40 rounded-3xl max-w-md w-full p-6 sm:p-7 animate-pop">
+            <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center gap-2.5">
+                    <span class="text-2xl">🥂</span>
+                    <div>
+                        <h3 id="donate-title" class="font-serif-display text-xl font-bold text-white">Apoya al creador</h3>
+                        <p id="donate-sub" class="text-xs text-amber-300/90">Invítame un brindis para recibir el 2027</p>
+                    </div>
+                </div>
+                <button type="button" class="close-modal text-slate-400 hover:text-white p-1.5 rounded-xl hover:bg-white/10">✕</button>
+            </div>
+
+            <p id="donate-desc" class="text-xs text-slate-300 leading-relaxed mb-4">
+                Esta experiencia es 100% gratis para todos. Si te gustó y quieres apoyar al creador, elige un monto y manda tu brindis directo por PayPal:
+            </p>
+
+            <div class="mb-5">
+                <label id="donate-amt-label" class="block text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-2">Elige tu brindis (MXN)</label>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="donate-amounts">
+                    <button type="button" data-amount="25" class="donate-amt-btn p-2.5 rounded-2xl border border-white/10 bg-white/5 hover:bg-white/10 text-center transition-all">
+                        <div class="text-base">🍇</div>
+                        <div class="text-sm font-bold text-white">$25</div>
+                        <div id="donate-lbl-25" class="text-[10px] text-slate-400">Una uva</div>
+                    </button>
+                    <button type="button" data-amount="50" class="donate-amt-btn p-2.5 rounded-2xl border border-amber-400 bg-amber-400/20 text-center transition-all">
+                        <div class="text-base">🥂</div>
+                        <div class="text-sm font-bold text-amber-200">$50</div>
+                        <div id="donate-lbl-50" class="text-[10px] text-amber-100/80">Copa sidra</div>
+                    </button>
+                    <button type="button" data-amount="100" class="donate-amt-btn p-2.5 rounded-2xl border border-white/10 bg-white/5 hover:bg-white/10 text-center transition-all">
+                        <div class="text-base">🍾</div>
+                        <div class="text-sm font-bold text-white">$100</div>
+                        <div id="donate-lbl-100" class="text-[10px] text-slate-400">Botella</div>
+                    </button>
+                    <button type="button" data-amount="custom" class="donate-amt-btn p-2.5 rounded-2xl border border-white/10 bg-white/5 hover:bg-white/10 text-center transition-all">
+                        <div class="text-base">✨</div>
+                        <div id="donate-lbl-custom-top" class="text-sm font-bold text-white">Libre</div>
+                        <div id="donate-lbl-custom" class="text-[10px] text-slate-400">Tú decides</div>
+                    </button>
+                </div>
+            </div>
+
+            <a id="link-paypal-donate" href="https://paypal.me/ernesto2312/50MXN" target="_blank" rel="noopener noreferrer"
+                class="w-full py-3.5 px-4 rounded-2xl bg-[#0070ba] hover:bg-[#005ea6] text-white font-bold text-sm text-center transition-all flex items-center justify-center gap-2 shadow-lg">
+                <span>💙</span>
+                <span id="paypal-btn-text">Enviar $50 MXN por PayPal</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- ============================================== -->
+    <!-- SCRIPT PRINCIPAL (ES MODULE + FIREBASE + 3D)   -->
+    <!-- ============================================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import {
+            initializeFirestore, doc, setDoc, getDoc, updateDoc, collection, addDoc, onSnapshot, serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        // =========================================================================
+        // 1. DICCIONARIO BILINGÜE (ESPAÑOL / INGLÉS)
+        // =========================================================================
+        const I18N = {
+            es: {
+                brandDefault: 'Los Deseos de 2027',
+                brandSub: 'Experiencias 3D de Año Nuevo',
+                spaceTitle: (name) => `Los Deseos de ${name}`,
+                homeDynamicHtml: (name) => `Los Deseos de <span class="bg-gradient-to-r from-amber-300 via-yellow-200 to-purple-300 bg-clip-text text-transparent">${escapeHtml(name)}</span>`,
+                musicOn: 'Música: ON',
+                musicOff: 'Música: OFF',
+                donateTop: 'Apoya al creador',
+                errorTitle: 'Aviso de conexión',
+                sealPill: 'Sellado hasta el 1 de enero de 2027 · 00:00:01',
+                heroDesc: 'Elige tu escenario 3D, compártelo en tus Historias o WhatsApp y guarda los mensajes secretos de tus amigos y familia hasta las campanadas.',
+                createTitle: 'Crear mi espacio 2027',
+                createSub: 'Sin contraseñas ni PIN · 1 espacio por dispositivo',
+                photoLabel: 'Tu foto',
+                ownerNameLabel: 'Tu nombre o apodo',
+                ownerNamePlaceholder: 'Ej. Ernesto, Sofía, Familia Ruiz...',
+                chooseTheme: 'Elige tu escenario 3D',
+                themeUvas: 'Uvas', themeUvasSub: 'Ambiente morado',
+                themeGala: 'Gala', themeGalaSub: 'Bandeja dorada',
+                themePiro: 'Pirotecnia', themePiroSub: 'Mesa de festejo',
+                btnCreate: 'Crear mi espacio 3D',
+                btnCreating: 'Creando en la nube...',
+                activeBadge: 'Ya tienes tu espacio activo',
+                activeDesc: 'Para mantener todo ordenado, cada dispositivo tiene 1 espacio propio. Entra al tuyo para ver tus deseos o compártelo para recibir más.',
+                btnEnterMySpace: 'Entrar a mi espacio',
+                btnShare: 'Compartir',
+                joinTitle: 'Entrar a un espacio',
+                joinSub: 'Usa un código público o tu enlace privado de dueño',
+                joinCodeLabel: 'Código o enlace del espacio',
+                joinCodePlaceholder: 'Ej. UVAS-4821 o pega tu enlace privado...',
+                btnJoin: 'Entrar ahora →',
+                joinTip: '💡 <strong class="text-slate-200">Acceso inteligente:</strong> Pega un código (<span class="font-mono text-amber-300">UVAS-XXXX</span>) para entrar como invitado, o pega tu <strong>enlace privado de respaldo</strong> para recuperar el modo Dueño en otro dispositivo.',
+                cdLabelLocked: '⏳ Apertura: 1 Ene 2027 · 00:00:01',
+                cdLabelUnlocked: '🥂 ¡FELIZ 2027! YA PUEDES ABRIR TUS DESEOS',
+                cdDays: 'Días', cdHrs: 'Hrs', cdMin: 'Min', cdSec: 'Seg',
+                happy2027: '¡FELIZ 2027!',
+                roleOwnerLocked: '👑 Eres el dueño · Sellado hasta 2027',
+                roleGuestLocked: '🔒 Sellado hasta 2027',
+                roleOwnerOpen: '✨ Dueño · Ya puedes abrir tus deseos',
+                roleGuestOpen: '🥂 ¡Feliz 2027!',
+                btnAddWish: 'Dejar un deseo',
+                ownerBackupTitle: 'Tu llave privada de respaldo',
+                ownerBackupNote: 'Envíatelo por WhatsApp o guárdalo en tus notas para poder abrir tus deseos en otro celular o computadora el 1 de enero.',
+                btnCopyPrivateDirect: 'Copiar mi enlace privado (respaldo)',
+                guestCtaTitle: '¿Quieres recibir deseos secretos para tu 2027?',
+                guestCtaSub: 'Arma tu propio racimo de uvas, bandeja de gala o mesa de pirotecnia en 3D gratis.',
+                btnGuestCreate: 'Crea tu propio espacio 2027',
+                sceneHint: '👆 Arrastra para girar en 3D · Toca un deseo para inspeccionar',
+                countSub: (n, theme) => {
+                    const w = n === 1 ? 'deseo' : 'deseos';
+                    const map = { uvas: 'uvas en el racimo', gala: 'copas en la bandeja', pirotecnia: 'cohetes en la mesa' };
+                    return `${n} ${w} · ${map[theme] || w}`;
+                },
+                modalWishTitle: 'Deja un deseo para 2027',
+                labelWishIcon: 'Elige un amuleto de buena suerte',
+                labelWishAuthor: 'Tu nombre',
+                labelWishAnon: 'Anónimo',
+                placeholderWishAuthor: 'Ej. Tu amigo Carlos',
+                labelWishMessage: 'Tu deseo secreto para 2027',
+                placeholderWishMessage: 'Escribe tus mejores deseos para que los lea el 1 de enero...',
+                btnSubmitWish: '✨ Enviar deseo al 2027',
+                btnSavingWish: 'Guardando deseo...',
+                sealedTitle: 'Deseo Sellado',
+                sealedDesc: 'Este mensaje permanece sellado hasta el <strong class="text-amber-200">1 de enero de 2027 a las 00:00:01</strong>. Nadie puede abrirlo antes de las campanadas.',
+                sealedRemaining: 'Tiempo restante',
+                btnSealedOk: 'Entendido, esperaré al 2027 ✨',
+                readKicker: 'Deseo para tu 2027',
+                fromPrefix: 'De:',
+                btnReplayRocket: 'Repetir lanzamiento',
+                btnCloseRead: '✨ Cerrar y ¡Feliz 2027!',
+                modalShareTitle: 'Compartir espacio 2027',
+                sharePublicLabel: 'Enlace Público (Para tus amigos)',
+                copyBtn: 'Copiar',
+                shareWa: 'Enviar por WhatsApp',
+                sharePrivateLabel: '🛡️ Enlace Privado de Respaldo (Solo tú)',
+                sharePrivateSub: 'Guárdalo por si cambias de celular',
+                shareStoryLabel: '📸 Tarjeta para Historias / Estados (9:16)',
+                btnDownloadPng: 'Descargar PNG',
+                donateTitle: 'Apoya al creador',
+                donateSub: 'Invítame un brindis para recibir el 2027',
+                donateDesc: 'Esta experiencia es 100% gratis para todos. Si te gustó y quieres apoyar al creador, elige un monto y manda tu brindis directo por PayPal:',
+                donateAmtLabel: 'Elige tu brindis (MXN)',
+                donate25: 'Una uva', donate50: 'Copa sidra', donate100: 'Botella', donateCustomTop: 'Libre', donateCustom: 'Tú decides',
+                paypalCustom: 'Enviar monto libre por PayPal',
+                paypalAmount: (a) => `Enviar $${a} MXN por PayPal`,
+                tipRead: '💌 Leído', tipOpen: '✨ Abrir', tipSealed: '🔒 Sellado',
+                toastPhotoOk: 'Foto lista ✨',
+                toastPhotoErr: 'No se pudo cargar la foto, puedes continuar sin ella.',
+                toastAlreadyHasSpace: 'Ya tienes un espacio activo en este dispositivo.',
+                toastSpaceCreated: '¡Espacio creado! Comparte tu enlace para empezar a recibir deseos ✨',
+                toastWishSaved: '¡Tu deseo ya quedó sellado para el 2027! ✨',
+                toastNotFound: (c) => `No encontramos el espacio "${c}". Verifica el código.`,
+                toastOwnerOnly: 'Solo el dueño puede abrir los deseos. Entra con tu enlace privado.',
+                toastOwnerRecovered: '👑 ¡Modo Dueño recuperado en este dispositivo!',
+                toastCopiedPublic: '¡Enlace público copiado! 🔗',
+                toastCopiedPrivate: '¡Enlace privado de respaldo copiado! 🛡️',
+                toastDownloaded: 'Imagen descargada. ¡Súbela a tus Historias o Estados! 📸',
+                toastCopyFallback: 'Enlace copiado. Descarga la imagen para tus Historias.',
+                errTimeout: 'Tiempo agotado: Firebase no respondió en 10 segundos. Revisa tu conexión o las reglas de Firestore.',
+                errPerm: 'Permiso denegado en Firestore. Revisa las reglas en tu proyecto "uvas-2027-deseos".',
+                errCreateFallback: 'No se pudo crear tu espacio',
+                errLoadFallback: 'No se pudo cargar el espacio',
+                errWishFallback: 'No se pudo guardar tu deseo',
+                errSyncFallback: 'Error al sincronizar deseos',
+                waShareMsg: (name, code, url) => `✨ ¡Déjame un deseo secreto para 2027 en "Los Deseos de ${name}" y arma el tuyo!\nCódigo: ${code}\n${url}`,
+                storyTop: '✨ AÑO NUEVO 2027 ✨',
+                storySaved: (n) => `${n} ${n === 1 ? 'deseo guardado' : 'deseos guardados'} 🔒`,
+                storyCta1: 'Déjame un deseo para 2027',
+                storyCta2: 'y arma el tuyo',
+                storyCodeLbl: 'CÓDIGO DEL ESPACIO:',
+                storyFoot: 'Se abre el 1 de enero de 2027 · 00:00:01',
+                wishIcons: ['Brindis', 'Magia', 'Suerte', 'Abundancia', 'Amor', 'Viajes', 'Fiesta', 'Uva']
+            },
+            en: {
+                brandDefault: '2027 Wishes',
+                brandSub: '3D New Year Experiences',
+                spaceTitle: (name) => `${name}'s 2027 Wishes`,
+                homeDynamicHtml: (name) => name === '2027'
+                    ? `<span class="bg-gradient-to-r from-amber-300 via-yellow-200 to-purple-300 bg-clip-text text-transparent">2027</span> Wishes`
+                    : `<span class="bg-gradient-to-r from-amber-300 via-yellow-200 to-purple-300 bg-clip-text text-transparent">${escapeHtml(name)}'s</span> 2027 Wishes`,
+                musicOn: 'Music: ON',
+                musicOff: 'Music: OFF',
+                donateTop: 'Support creator',
+                errorTitle: 'Connection Notice',
+                sealPill: 'Sealed until January 1, 2027 · 00:00:01',
+                heroDesc: 'Pick your 3D scene, share it on Stories or WhatsApp, and collect secret wishes from friends and family until midnight.',
+                createTitle: 'Create my 2027 space',
+                createSub: 'No passwords or PIN · 1 space per device',
+                photoLabel: 'Photo',
+                ownerNameLabel: 'Your name or nickname',
+                ownerNamePlaceholder: 'e.g. Alex, Sofia, Smith Family...',
+                chooseTheme: 'Choose your 3D scene',
+                themeUvas: 'Grapes', themeUvasSub: 'Purple vibe',
+                themeGala: 'Gala', themeGalaSub: 'Golden tray',
+                themePiro: 'Fireworks', themePiroSub: 'Party table',
+                btnCreate: 'Create my 3D space',
+                btnCreating: 'Creating in cloud...',
+                activeBadge: 'Your space is active',
+                activeDesc: 'Each device is limited to 1 personal space. Enter yours to see your wishes or share it to receive more.',
+                btnEnterMySpace: 'Enter my space',
+                btnShare: 'Share',
+                joinTitle: 'Enter a space',
+                joinSub: 'Use a public code or your private owner link',
+                joinCodeLabel: 'Space code or link',
+                joinCodePlaceholder: 'e.g. UVAS-4821 or paste private link...',
+                btnJoin: 'Enter now →',
+                joinTip: '💡 <strong class="text-slate-200">Smart access:</strong> Paste a code (<span class="font-mono text-amber-300">UVAS-XXXX</span>) to join as a guest, or paste your <strong>private backup link</strong> to restore Owner mode on another device.',
+                cdLabelLocked: '⏳ Unlocks: Jan 1, 2027 · 00:00:01',
+                cdLabelUnlocked: '🥂 HAPPY 2027! YOU CAN OPEN YOUR WISHES NOW',
+                cdDays: 'Days', cdHrs: 'Hrs', cdMin: 'Min', cdSec: 'Sec',
+                happy2027: 'HAPPY 2027!',
+                roleOwnerLocked: '👑 Owner · Sealed until 2027',
+                roleGuestLocked: '🔒 Sealed until 2027',
+                roleOwnerOpen: '✨ Owner · Ready to open wishes',
+                roleGuestOpen: '🥂 Happy 2027!',
+                btnAddWish: 'Leave a wish',
+                ownerBackupTitle: 'Your private backup key',
+                ownerBackupNote: 'Send it to yourself on WhatsApp or save it in your notes so you can open your wishes on another phone or computer on Jan 1.',
+                btnCopyPrivateDirect: 'Copy private backup link',
+                guestCtaTitle: 'Want to receive secret wishes for 2027?',
+                guestCtaSub: 'Build your own 3D grape cluster, gala tray, or fireworks table for free.',
+                btnGuestCreate: 'Create your own 2027 space',
+                sceneHint: '👆 Drag to rotate in 3D · Tap a wish to inspect',
+                countSub: (n, theme) => {
+                    const w = n === 1 ? 'wish' : 'wishes';
+                    const map = { uvas: 'grapes on the vine', gala: 'flutes on the tray', pirotecnia: 'rockets on the table' };
+                    return `${n} ${w} · ${map[theme] || w}`;
+                },
+                modalWishTitle: 'Leave a wish for 2027',
+                labelWishIcon: 'Pick a lucky charm',
+                labelWishAuthor: 'Your name',
+                labelWishAnon: 'Anonymous',
+                placeholderWishAuthor: 'e.g. Your friend Chris',
+                labelWishMessage: 'Your secret wish for 2027',
+                placeholderWishMessage: 'Write your best wishes to be opened on January 1st...',
+                btnSubmitWish: '✨ Send wish to 2027',
+                btnSavingWish: 'Saving wish...',
+                sealedTitle: 'Sealed Wish',
+                sealedDesc: 'This message stays sealed until <strong class="text-amber-200">January 1, 2027 at 00:00:01</strong>. Nobody can open it before midnight.',
+                sealedRemaining: 'Time remaining',
+                btnSealedOk: 'Got it, I will wait for 2027 ✨',
+                readKicker: 'Wish for your 2027',
+                fromPrefix: 'From:',
+                btnReplayRocket: 'Replay launch',
+                btnCloseRead: '✨ Close & Happy 2027!',
+                modalShareTitle: 'Share 2027 space',
+                sharePublicLabel: 'Public Link (For friends)',
+                copyBtn: 'Copy',
+                shareWa: 'Send via WhatsApp',
+                sharePrivateLabel: '🛡️ Private Backup Link (Owner only)',
+                sharePrivateSub: 'Save it in case you switch devices',
+                shareStoryLabel: '📸 Story / Status Card (9:16)',
+                btnDownloadPng: 'Download PNG',
+                donateTitle: 'Support creator',
+                donateSub: 'Buy me a toast for 2027',
+                donateDesc: 'This experience is 100% free for everyone. If you enjoyed it and want to support the creator, pick an amount via PayPal:',
+                donateAmtLabel: 'Choose your toast (MXN)',
+                donate25: 'One grape', donate50: 'Cider glass', donate100: 'Bottle', donateCustomTop: 'Custom', donateCustom: 'You decide',
+                paypalCustom: 'Send custom amount via PayPal',
+                paypalAmount: (a) => `Send $${a} MXN via PayPal`,
+                tipRead: '💌 Read', tipOpen: '✨ Open', tipSealed: '🔒 Sealed',
+                toastPhotoOk: 'Photo ready ✨',
+                toastPhotoErr: 'Could not load photo, you can continue without it.',
+                toastAlreadyHasSpace: 'You already have an active space on this device.',
+                toastSpaceCreated: 'Space created! Share your link to start receiving wishes ✨',
+                toastWishSaved: 'Your wish is now sealed for 2027! ✨',
+                toastNotFound: (c) => `We couldn't find space "${c}". Check the code.`,
+                toastOwnerOnly: 'Only the owner can open wishes. Enter with your private link.',
+                toastOwnerRecovered: '👑 Owner mode restored on this device!',
+                toastCopiedPublic: 'Public link copied! 🔗',
+                toastCopiedPrivate: 'Private backup link copied! 🛡️',
+                toastDownloaded: 'Image downloaded. Post it on your Stories or Status! 📸',
+                toastCopyFallback: 'Link copied. Download the image for your Stories.',
+                errTimeout: 'Timed out: Firebase did not respond in 10 seconds. Check your connection or Firestore rules.',
+                errPerm: 'Permission denied in Firestore. Check rules in your "uvas-2027-deseos" project.',
+                errCreateFallback: 'Could not create your space',
+                errLoadFallback: 'Could not load space',
+                errWishFallback: 'Could not save your wish',
+                errSyncFallback: 'Error syncing wishes',
+                waShareMsg: (name, code, url) => `✨ Leave me a secret wish for 2027 on "${name}'s 2027 Wishes" and create yours!\nCode: ${code}\n${url}`,
+                storyTop: '✨ NEW YEAR 2027 ✨',
+                storySaved: (n) => `${n} ${n === 1 ? 'wish saved' : 'wishes saved'} 🔒`,
+                storyCta1: 'Leave me a wish for 2027',
+                storyCta2: 'and create yours',
+                storyCodeLbl: 'SPACE CODE:',
+                storyFoot: 'Unlocks January 1, 2027 · 00:00:01',
+                wishIcons: ['Toast', 'Magic', 'Luck', 'Wealth', 'Love', 'Travel', 'Party', 'Grape']
+            }
+        };
+
+        // =========================================================================
+        // 2. CONSTANTES Y ESTADO GLOBAL
+        // =========================================================================
+        const UNLOCK_TIMESTAMP = new Date(2027, 0, 1, 0, 0, 1).getTime();
+        const PAYPAL_BASE_URL = 'https://paypal.me/ernesto2312';
+        const MY_SPACE_KEY = 'uvas2027_my_space';
+        const LANG_STORAGE_KEY = 'uvas2027_lang';
+        const WISH_EMOJIS = ['🥂', '✨', '🍀', '💰', '❤️', '✈️', '🎆', '🍇'];
+
+        function detectInitialLang() {
+            try {
+                const saved = localStorage.getItem(LANG_STORAGE_KEY);
+                if (saved === 'es' || saved === 'en') return saved;
+                const nav = (navigator.language || 'es').toLowerCase();
+                return nav.startsWith('en') ? 'en' : 'es';
+            } catch (e) { return 'es'; }
+        }
+
+        const state = {
+            lang: detectInitialLang(),
+            selectedTheme: 'uvas',
+            selectedWishIcon: '🥂',
+            selectedDonateAmount: '50',
+            pendingPhotoData: '',
+            currentSpace: null,
+            wishes: [],
+            isOwner: false,
+            unsubscribeWishes: null,
+            lastStoryDataUrl: null,
+            shareTargetSpace: null,
+            activeView: 'home',
+            currentReadContext: null
+        };
+
+        function t(key) {
+            return I18N[state.lang][key];
+        }
+
+        let db = null;
+
+        // =========================================================================
+        // 3. MOTOR DE AUDIO BLINDADO (WEB AUDIO API)
+        // =========================================================================
+        class SoundEngine {
+            constructor() {
+                this.ctx = null;
+                this.musicEnabled = true;
+                this.musicTimer = null;
+                this.step = 0;
+                this.melody = [
+                    523.25, 659.25, 783.99, 1046.50, 783.99, 659.25,
+                    440.00, 523.25, 659.25, 880.00, 659.25, 523.25,
+                    349.23, 440.00, 523.25, 698.46, 523.25, 440.00,
+                    392.00, 493.88, 587.33, 783.99, 587.33, 493.88
+                ];
+            }
+
+            ensureContext() {
+                try {
+                    if (!this.ctx) {
+                        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                        if (!AudioCtx) return false;
+                        this.ctx = new AudioCtx();
+                    }
+                    if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+                    return true;
+                } catch (e) { return false; }
+            }
+
+            playTone(freq, dur = 0.8, vol = 0.06, type = 'sine', delay = 0) {
+                if (!this.ensureContext() || !this.ctx) return;
+                try {
+                    const now = this.ctx.currentTime + delay;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = type;
+                    osc.frequency.setValueAtTime(freq, now);
+                    gain.gain.setValueAtTime(0.0001, now);
+                    gain.gain.exponentialRampToValueAtTime(vol, now + 0.025);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + dur + 0.05);
+                } catch (e) {}
+            }
+
+            startLoopIfEnabled() {
+                if (!this.musicEnabled || !this.ensureContext() || this.musicTimer) return;
+                const tick = () => {
+                    if (!this.musicEnabled || !this.ctx || this.ctx.state !== 'running') return;
+                    const freq = this.melody[this.step % this.melody.length];
+                    this.playTone(freq, 1.35, 0.04, 'sine', 0);
+                    if (this.step % 6 === 0) this.playTone(freq / 2, 2.1, 0.03, 'triangle', 0);
+                    this.step++;
+                };
+                tick();
+                this.musicTimer = setInterval(tick, 440);
+            }
+
+            stopLoop() {
+                if (this.musicTimer) { clearInterval(this.musicTimer); this.musicTimer = null; }
+            }
+
+            toggleMusic() {
+                this.musicEnabled = !this.musicEnabled;
+                this.updateUI();
+                if (this.musicEnabled) { this.ensureContext(); this.startLoopIfEnabled(); }
+                else this.stopLoop();
+            }
+
+            updateUI() {
+                const icon = document.getElementById('music-icon');
+                const label = document.getElementById('music-label');
+                const btn = document.getElementById('btn-toggle-music');
+                if (!icon || !label || !btn) return;
+                if (this.musicEnabled) {
+                    icon.textContent = '🎵'; label.textContent = t('musicOn');
+                    btn.classList.add('border-amber-300/35', 'text-amber-100');
+                    btn.classList.remove('border-white/15', 'text-slate-400');
+                } else {
+                    icon.textContent = '🔇'; label.textContent = t('musicOff');
+                    btn.classList.remove('border-amber-300/35', 'text-amber-100');
+                    btn.classList.add('border-white/15', 'text-slate-400');
+                }
+            }
+
+            playOpenUvas() {
+                [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => this.playTone(f, 0.72, 0.09, i === 0 ? 'triangle' : 'sine', i * 0.05));
+            }
+            playOpenGala() {
+                this.playTone(2637, 0.7, 0.095, 'sine', 0);
+                this.playTone(3520, 0.55, 0.065, 'sine', 0.012);
+                this.playTone(1760, 0.8, 0.055, 'triangle', 0.02);
+            }
+            playOpenPirotecnia() {
+                if (!this.ensureContext() || !this.ctx) return;
+                try {
+                    const now = this.ctx.currentTime;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(340, now);
+                    osc.frequency.exponentialRampToValueAtTime(1480, now + 0.44);
+                    gain.gain.setValueAtTime(0.065, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.46);
+                    osc.connect(gain); gain.connect(this.ctx.destination);
+                    osc.start(now); osc.stop(now + 0.48);
+                    this.playTone(105, 0.55, 0.15, 'sawtooth', 0.47);
+                    this.playTone(880, 0.35, 0.075, 'triangle', 0.51);
+                    this.playTone(1318, 0.42, 0.065, 'sine', 0.57);
+                } catch (e) {}
+            }
+            playLock() {
+                this.playTone(230, 0.22, 0.08, 'triangle', 0);
+                this.playTone(185, 0.3, 0.07, 'sine', 0.11);
+            }
+            playClose() {
+                [880, 659.25, 523.25].forEach((f, i) => this.playTone(f, 0.35, 0.055, 'sine', i * 0.04));
+            }
+            playSendWish() {
+                [587.33, 739.99, 880, 1174.66].forEach((f, i) => this.playTone(f, 0.75, 0.08, 'sine', i * 0.065));
+            }
+        }
+
+        const sound = new SoundEngine();
+
+        function setupAutoAudioUnlock() {
+            sound.updateUI();
+            sound.startLoopIfEnabled();
+            const unlockHandler = (e) => {
+                if (e.target && e.target.closest && e.target.closest('#btn-toggle-music')) return;
+                if (sound.musicEnabled) { sound.ensureContext(); sound.startLoopIfEnabled(); }
+                ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(evt =>
+                    window.removeEventListener(evt, unlockHandler, true)
+                );
+            };
+            ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(evt =>
+                window.addEventListener(evt, unlockHandler, true)
+            );
+        }
+
+        // =========================================================================
+        // 4. UTILIDADES SEGURAS Y APLICACIÓN DE IDIOMA EN VIVO
+        // =========================================================================
+        function isUnlocked() {
+            return Date.now() >= UNLOCK_TIMESTAMP;
+        }
+
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+        }
+
+        function setLanguage(lang) {
+            state.lang = lang === 'en' ? 'en' : 'es';
+            try { localStorage.setItem(LANG_STORAGE_KEY, state.lang); } catch (e) {}
+            document.documentElement.lang = state.lang;
+            applyTranslations();
+        }
+
+        function applyTranslations() {
+            const esBtn = document.getElementById('btn-lang-es');
+            const enBtn = document.getElementById('btn-lang-en');
+            if (esBtn && enBtn) {
+                esBtn.className = state.lang === 'es' ? 'px-2.5 py-1.5 rounded-xl bg-amber-400 text-slate-950 transition-all' : 'px-2.5 py-1.5 rounded-xl text-slate-300 hover:text-white transition-all';
+                enBtn.className = state.lang === 'en' ? 'px-2.5 py-1.5 rounded-xl bg-amber-400 text-slate-950 transition-all' : 'px-2.5 py-1.5 rounded-xl text-slate-300 hover:text-white transition-all';
+            }
+
+            const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+            const setHtml = (id, val) => { const el = document.getElementById(id); if (el) el.innerHTML = val; };
+
+            setText('brand-header-sub', t('brandSub'));
+            setText('btn-donate-top-text', t('donateTop'));
+            setText('error-banner-title', t('errorTitle'));
+            setText('home-seal-pill', t('sealPill'));
+            setText('home-hero-desc', t('heroDesc'));
+            setText('create-card-title', t('createTitle'));
+            setText('create-card-sub', t('createSub'));
+            setText('photo-label-text', t('photoLabel'));
+            setText('label-owner-name', t('ownerNameLabel'));
+            const ownerInp = document.getElementById('input-owner-name');
+            if (ownerInp) ownerInp.placeholder = t('ownerNamePlaceholder');
+            setText('label-choose-theme', t('chooseTheme'));
+            setText('theme-name-uvas', t('themeUvas'));
+            setText('theme-sub-uvas', t('themeUvasSub'));
+            setText('theme-name-gala', t('themeGala'));
+            setText('theme-sub-gala', t('themeGalaSub'));
+            setText('theme-name-piro', t('themePiro'));
+            setText('theme-sub-piro', t('themePiroSub'));
+            setText('btn-create-text', t('btnCreate'));
+
+            setText('active-space-badge', t('activeBadge'));
+            setText('active-space-desc', t('activeDesc'));
+            setText('btn-enter-my-space-text', t('btnEnterMySpace'));
+            setText('btn-share-my-space-text', t('btnShare'));
+
+            setText('join-card-title', t('joinTitle'));
+            setText('join-card-sub', t('joinSub'));
+            setText('label-join-code', t('joinCodeLabel'));
+            const joinInp = document.getElementById('input-join-code');
+            if (joinInp) joinInp.placeholder = t('joinCodePlaceholder');
+            setText('btn-join-submit', t('btnJoin'));
+            setHtml('join-card-tip', t('joinTip'));
+
+            setText('cd-label-days', t('cdDays'));
+            setText('cd-label-hours', t('cdHrs'));
+            setText('cd-label-mins', t('cdMin'));
+            setText('cd-label-secs', t('cdSec'));
+            setText('btn-add-wish-text', t('btnAddWish'));
+            setText('btn-share-space-text', t('btnShare'));
+            setText('owner-backup-title', t('ownerBackupTitle'));
+            setText('owner-backup-note', t('ownerBackupNote'));
+            setText('btn-copy-private-direct-text', t('btnCopyPrivateDirect'));
+            setText('guest-cta-title', t('guestCtaTitle'));
+            setText('guest-cta-sub', t('guestCtaSub'));
+            setText('btn-guest-create-text', t('btnGuestCreate'));
+            setText('scene-hint', t('sceneHint'));
+
+            setText('modal-wish-title', t('modalWishTitle'));
+            setText('label-wish-icon', t('labelWishIcon'));
+            setText('label-wish-author', t('labelWishAuthor'));
+            setText('label-wish-anon', t('labelWishAnon'));
+            const wishAuthInp = document.getElementById('input-wish-author');
+            if (wishAuthInp) wishAuthInp.placeholder = t('placeholderWishAuthor');
+            setText('label-wish-message', t('labelWishMessage'));
+            const wishMsgInp = document.getElementById('input-wish-message');
+            if (wishMsgInp) wishMsgInp.placeholder = t('placeholderWishMessage');
+            setText('btn-submit-wish', t('btnSubmitWish'));
+
+            setText('sealed-title-label', t('sealedTitle'));
+            setHtml('sealed-desc-text', t('sealedDesc'));
+            setText('sealed-remaining-label', t('sealedRemaining'));
+            setText('btn-sealed-ok', t('btnSealedOk'));
+
+            setText('read-wish-kicker', t('readKicker'));
+            setText('btn-replay-rocket-text', t('btnReplayRocket'));
+            setText('btn-close-read-main', t('btnCloseRead'));
+
+            setText('modal-share-title', t('modalShareTitle'));
+            setText('share-public-label', t('sharePublicLabel'));
+            setText('btn-share-copy-public', t('copyBtn'));
+            setText('share-wa-text', t('shareWa'));
+            setText('share-private-label', t('sharePrivateLabel'));
+            setText('share-private-sub', t('sharePrivateSub'));
+            setText('btn-share-copy-private', t('copyBtn'));
+            setText('share-story-label', t('shareStoryLabel'));
+            setText('btn-native-share-text', t('btnShare'));
+            setText('btn-download-story-text', t('btnDownloadPng'));
+
+            setText('donate-title', t('donateTitle'));
+            setText('donate-sub', t('donateSub'));
+            setText('donate-desc', t('donateDesc'));
+            setText('donate-amt-label', t('donateAmtLabel'));
+            setText('donate-lbl-25', t('donate25'));
+            setText('donate-lbl-50', t('donate50'));
+            setText('donate-lbl-100', t('donate100'));
+            setText('donate-lbl-custom-top', t('donateCustomTop'));
+            setText('donate-lbl-custom', t('donateCustom'));
+            updateDonateLinkText();
+
+            renderWishIconsGrid();
+            sound.updateUI();
+            renderHomeOwnerCard();
+            updateHomeDynamicTitle();
+            renderSpaceHeader();
+            updateCountdown();
+        }
+
+        function updateDonateLinkText() {
+            const link = document.getElementById('link-paypal-donate');
+            const txt = document.getElementById('paypal-btn-text');
+            if (!link || !txt) return;
+            if (state.selectedDonateAmount === 'custom') {
+                link.href = PAYPAL_BASE_URL;
+                txt.textContent = t('paypalCustom');
+            } else {
+                link.href = `${PAYPAL_BASE_URL}/${state.selectedDonateAmount}MXN`;
+                txt.textContent = t('paypalAmount')(state.selectedDonateAmount);
+            }
+        }
+
+        function renderWishIconsGrid() {
+            const grid = document.getElementById('wish-icon-grid');
+            if (!grid) return;
+            grid.innerHTML = '';
+            const labels = t('wishIcons');
+            WISH_EMOJIS.forEach((emoji, idx) => {
+                const active = state.selectedWishIcon === emoji;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `wish-icon-btn p-2 rounded-2xl border text-center transition-all ${active ? 'border-amber-400 bg-amber-400/20' : 'border-white/10 bg-white/5 hover:bg-white/10'}`;
+                btn.innerHTML = `<div class="text-2xl">${emoji}</div><div class="text-[10px] text-slate-300 mt-0.5">${labels[idx]}</div>`;
+                btn.addEventListener('click', () => {
+                    state.selectedWishIcon = emoji;
+                    renderWishIconsGrid();
+                });
+                grid.appendChild(btn);
+            });
+        }
+
+        function update3DPointerEvents() {
+            const container = document.getElementById('three-container');
+            if (!container) return;
+            const anyModalOpen = ['modal-add-wish', 'modal-sealed-wish', 'modal-read-wish', 'modal-share', 'modal-donate']
+                .some(id => !document.getElementById(id).classList.contains('hidden'));
+            container.classList.toggle('interactive-3d', state.activeView === 'space' && !anyModalOpen);
+        }
+
+        function withTimeout(promise, ms = 10000) {
+            let timer;
+            const timeoutPromise = new Promise((_, reject) => {
+                timer = setTimeout(() => {
+                    const err = new Error('Timeout');
+                    err.code = 'timeout';
+                    reject(err);
+                }, ms);
+            });
+            return Promise.race([promise, timeoutPromise]).finally(() => clearTimeout(timer));
+        }
+
+        function showErrorBanner(text) {
+            const banner = document.getElementById('firebase-error-banner');
+            const label = document.getElementById('firebase-error-banner-text');
+            if (banner && label) { label.textContent = text; banner.classList.remove('hidden'); }
+        }
+
+        function hideErrorBanner() {
+            const banner = document.getElementById('firebase-error-banner');
+            if (banner) banner.classList.add('hidden');
+        }
+
+        function formatFirebaseError(err, fallbackKey) {
+            const code = err?.code || '';
+            const msg = err?.message || '';
+            if (code === 'timeout') return t('errTimeout');
+            if (code === 'permission-denied') return t('errPerm');
+            return `${t(fallbackKey)}${code ? ` [${code}]` : ''}${msg ? `: ${msg}` : ''}`;
+        }
+
+        function getSavedSingleSpace() {
+            try {
+                const raw = localStorage.getItem(MY_SPACE_KEY);
+                return raw ? JSON.parse(raw) : null;
+            } catch (e) { return null; }
+        }
+
+        function saveSingleSpace(spaceObj) {
+            try {
+                localStorage.setItem(MY_SPACE_KEY, JSON.stringify({
+                    code: spaceObj.code,
+                    ownerKey: spaceObj.ownerKey,
+                    ownerName: spaceObj.ownerName,
+                    theme: spaceObj.theme,
+                    photoData: spaceObj.photoData || '',
+                    savedAt: Date.now()
+                }));
+                renderHomeOwnerCard();
+            } catch (e) {}
+        }
+
+        function renderHomeOwnerCard() {
+            const saved = getSavedSingleSpace();
+            const createPanel = document.getElementById('create-space-panel');
+            const activePanel = document.getElementById('active-space-panel');
+            if (!createPanel || !activePanel) return;
+
+            if (saved && saved.code) {
+                createPanel.classList.add('hidden');
+                activePanel.classList.remove('hidden');
+                document.getElementById('active-space-title').textContent = t('spaceTitle')(saved.ownerName);
+                const themeNames = { uvas: `🍇 ${t('themeUvas')}`, gala: `🥂 ${t('themeGala')}`, pirotecnia: `🎆 ${t('themePiro')}` };
+                document.getElementById('active-space-meta').textContent = `${saved.code} · ${themeNames[saved.theme] || '✨ 3D'}`;
+                const avatar = document.getElementById('active-space-avatar');
+                if (saved.photoData) {
+                    avatar.innerHTML = `<img src="${saved.photoData}" alt="${escapeHtml(saved.ownerName)}" class="w-full h-full object-cover">`;
+                } else {
+                    avatar.textContent = saved.theme === 'uvas' ? '🍇' : saved.theme === 'gala' ? '🥂' : '🎆';
+                }
+            } else {
+                createPanel.classList.remove('hidden');
+                activePanel.classList.add('hidden');
+            }
+        }
+
+        // Parseo inteligente: código público, URL pública, URL privada o CODE:KEY
+        function parseSmartEntry(rawInput) {
+            const input = rawInput.trim();
+            if (!input) return { code: null, key: null };
+
+            // 1. Intenta como URL completa o query string
+            if (input.includes('space=') || input.startsWith('http://') || input.startsWith('https://')) {
+                try {
+                    const urlObj = new URL(input.startsWith('http') ? input : `https://example.com/${input.startsWith('?') ? input : '?' + input}`);
+                    const s = urlObj.searchParams.get('space');
+                    const k = urlObj.searchParams.get('key');
+                    if (s) return { code: s.trim().toUpperCase(), key: k ? k.trim() : null };
+                } catch (e) {}
+            }
+
+            // 2. Formato CODE:KEY
+            if (input.includes(':')) {
+                const [c, k] = input.split(':');
+                if (c && k) return { code: c.trim().toUpperCase(), key: k.trim() };
+            }
+
+            // 3. Código simple
+            return { code: input.toUpperCase(), key: null };
+        }
+
+        function getPublicUrl(code) {
+            try {
+                if (window.location.protocol === 'blob:' || window.location.protocol === 'about:') return `?space=${encodeURIComponent(code)}`;
+                const url = new URL(window.location.href);
+                url.search = `?space=${encodeURIComponent(code)}`;
+                return url.toString();
+            } catch (e) { return `?space=${encodeURIComponent(code)}`; }
+        }
+
+        function getPrivateUrl(code, ownerKey) {
+            try {
+                if (window.location.protocol === 'blob:' || window.location.protocol === 'about:') return `?space=${encodeURIComponent(code)}&key=${encodeURIComponent(ownerKey)}`;
+                const url = new URL(window.location.href);
+                url.search = `?space=${encodeURIComponent(code)}&key=${encodeURIComponent(ownerKey)}`;
+                return url.toString();
+            } catch (e) { return `?space=${encodeURIComponent(code)}&key=${encodeURIComponent(ownerKey)}`; }
+        }
+
+        function safeUpdateUrl(targetUrl) {
+            try {
+                if (window.location.protocol !== 'blob:' && window.location.protocol !== 'about:') {
+                    window.history.replaceState({}, '', targetUrl);
+                }
+            } catch (e) {}
+        }
+
+        function showToast(msg, type = 'info') {
+            const c = document.getElementById('toast-container');
+            if (!c) return;
+            const el = document.createElement('div');
+            const styles = {
+                success: 'bg-emerald-950/95 border-emerald-400/50 text-emerald-100',
+                error: 'bg-rose-950/95 border-rose-400/50 text-rose-100',
+                info: 'bg-slate-900/95 border-amber-400/45 text-amber-100'
+            };
+            el.className = `pointer-events-auto px-4 py-3 rounded-2xl border backdrop-blur-md shadow-xl text-xs sm:text-sm font-medium animate-pop ${styles[type] || styles.info}`;
+            el.textContent = msg;
+            c.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                el.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => el.remove(), 300);
+            }, type === 'error' ? 5200 : 3400);
+        }
+
+        function copyText(text, msg) {
+            const ta = document.createElement('textarea');
+            ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+            document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); showToast(msg, 'success'); }
+            catch (e) { showToast('Copy failed', 'error'); }
+            document.body.removeChild(ta);
+        }
+
+        function applyTheme(theme) {
+            document.body.classList.remove('theme-uvas', 'theme-gala', 'theme-pirotecnia');
+            document.body.classList.add(`theme-${theme || 'uvas'}`);
+        }
+
+        // =========================================================================
+        // 5. INICIALIZACIÓN SEGURA DE FIREBASE (uvas-2027-deseos)
+        // =========================================================================
+        function initFirebaseSafe() {
+            try {
+                const firebaseConfig = {
+                    apiKey: "AIzaSyAycpPwQytMXUII_OfHAsteJN2CmoBWr3s",
+                    authDomain: "uvas-2027-deseos.firebaseapp.com",
+                    projectId: "uvas-2027-deseos",
+                    storageBucket: "uvas-2027-deseos.firebasestorage.app",
+                    messagingSenderId: "949451199928",
+                    appId: "1:949451199928:web:b39c5e9a8509c9a4df2b4d"
+                };
+                const app = initializeApp(firebaseConfig);
+                db = initializeFirestore(app, {
+                    experimentalForceLongPolling: true,
+                    useFetchStreams: false
+                });
+            } catch (err) {
+                console.error('Firebase init error:', err);
+                showErrorBanner(t('errLoadFallback'));
+            }
+        }
+
+        // =========================================================================
+        // 6. MOTOR 3D MULTI-ESCENARIO (0 DESEOS VESTIDOS + 1 OBJETO/DESEO + YA ABIERTO)
+        // =========================================================================
+        let scene, camera, renderer, rootGroup, starField;
+        let interactiveObjects = [], fuseSparks = [], floatingSparkles = [], burstParticles = [];
+        let activeClinkAnim = null, activeRocketAnim = null;
+        let raycaster = null, pointer = null;
+        let isDragging = false, dragMoved = false;
+        let prevPointer = { x: 0, y: 0 };
+        let targetRotY = 0, targetRotX = 0.22;
+        let hoveredObj = null, threeReady = false;
+
+        function createTextSignTexture(text, bg = '#1c1408', fg = '#fde047') {
+            const c = document.createElement('canvas');
+            c.width = 256; c.height = 128;
+            const ctx = c.getContext('2d');
+            ctx.fillStyle = bg; ctx.fillRect(0, 0, 256, 128);
+            ctx.strokeStyle = fg; ctx.lineWidth = 8; ctx.strokeRect(8, 8, 240, 112);
+            ctx.fillStyle = fg; ctx.font = 'bold 68px "Playfair Display", serif';
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.fillText(text, 128, 68);
+            const tex = new THREE.CanvasTexture(c);
+            tex.needsUpdate = true;
+            return tex;
+        }
+
+        function initThreeSafe() {
+            try {
+                if (typeof THREE === 'undefined') return;
+                const container = document.getElementById('three-container');
+                if (!container || threeReady) return;
+
+                raycaster = new THREE.Raycaster();
+                pointer = new THREE.Vector2();
+                scene = new THREE.Scene();
+
+                const w = container.clientWidth || 600;
+                const h = container.clientHeight || 440;
+                camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 100);
+                camera.position.set(0, 0.55, 7.8);
+
+                renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+                renderer.setSize(w, h);
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+                container.innerHTML = '';
+                container.appendChild(renderer.domElement);
+
+                scene.add(new THREE.AmbientLight(0xffffff, 0.78));
+                const keyLight = new THREE.PointLight(0xfde047, 2.0, 32);
+                keyLight.position.set(4.5, 6, 6);
+                scene.add(keyLight);
+                const rimLight = new THREE.PointLight(0xc084fc, 1.5, 32);
+                rimLight.position.set(-5, 1, 4);
+                scene.add(rimLight);
+                const dirLight = new THREE.DirectionalLight(0xffffff, 0.85);
+                dirLight.position.set(0, 5, -6);
+                scene.add(dirLight);
+
+                const starGeo = new THREE.BufferGeometry();
+                const count = 260;
+                const pos = new Float32Array(count * 3);
+                for (let i = 0; i < count; i++) {
+                    pos[i * 3] = (Math.random() - 0.5) * 34;
+                    pos[i * 3 + 1] = (Math.random() - 0.5) * 24;
+                    pos[i * 3 + 2] = -6 - Math.random() * 14;
+                }
+                starGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+                starField = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xfef3c7, size: 0.09, transparent: true, opacity: 0.85 }));
+                scene.add(starField);
+
+                rootGroup = new THREE.Group();
+                scene.add(rootGroup);
+
+                const dom = renderer.domElement;
+                const onDown = (x, y) => { isDragging = true; dragMoved = false; prevPointer = { x, y }; };
+                const onMove = (x, y) => {
+                    const rect = dom.getBoundingClientRect();
+                    pointer.x = ((x - rect.left) / rect.width) * 2 - 1;
+                    pointer.y = -((y - rect.top) / rect.height) * 2 + 1;
+                    if (isDragging) {
+                        const dx = x - prevPointer.x, dy = y - prevPointer.y;
+                        if (Math.abs(dx) > 3 || Math.abs(dy) > 3) dragMoved = true;
+                        targetRotY += dx * 0.01;
+                        targetRotX = Math.max(-0.45, Math.min(0.6, targetRotX + dy * 0.007));
+                        prevPointer = { x, y };
+                        hideTooltip();
+                    } else {
+                        checkHover(x, y);
+                    }
+                };
+                const onUp = (x, y) => {
+                    if (!dragMoved) {
+                        const rect = dom.getBoundingClientRect();
+                        pointer.x = ((x - rect.left) / rect.width) * 2 - 1;
+                        pointer.y = -((y - rect.top) / rect.height) * 2 + 1;
+                        handle3DClick();
+                    }
+                    isDragging = false;
+                };
+
+                dom.addEventListener('mousedown', e => onDown(e.clientX, e.clientY));
+                window.addEventListener('mousemove', e => { if (state.activeView === 'space') onMove(e.clientX, e.clientY); });
+                window.addEventListener('mouseup', e => { if (isDragging) onUp(e.clientX, e.clientY); });
+                dom.addEventListener('mouseleave', hideTooltip);
+
+                dom.addEventListener('touchstart', e => { if (e.touches.length === 1) onDown(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+                dom.addEventListener('touchmove', e => { if (e.touches.length === 1) onMove(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+                dom.addEventListener('touchend', e => { if (e.changedTouches.length === 1) onUp(e.changedTouches[0].clientX, e.changedTouches[0].clientY); });
+
+                window.addEventListener('resize', resizeThree);
+                threeReady = true;
+            } catch (err) {
+                console.error('Three.js init error:', err);
+            }
+        }
+
+        function resizeThree() {
+            if (!renderer || !camera) return;
+            const c = document.getElementById('three-container');
+            if (!c) return;
+            camera.aspect = (c.clientWidth || 600) / (c.clientHeight || 440);
+            camera.updateProjectionMatrix();
+            renderer.setSize(c.clientWidth || 600, c.clientHeight || 440);
+        }
+
+        function rebuild3DScene() {
+            if (!threeReady || !rootGroup || !state.currentSpace) return;
+            while (rootGroup.children.length > 0) rootGroup.remove(rootGroup.children[0]);
+            interactiveObjects = [];
+            fuseSparks = [];
+            floatingSparkles = [];
+            activeClinkAnim = null;
+            activeRocketAnim = null;
+
+            const theme = state.currentSpace.theme || 'uvas';
+            applyTheme(theme);
+
+            if (theme === 'uvas') buildUvasScene(state.wishes);
+            else if (theme === 'gala') buildGalaScene(state.wishes);
+            else buildPirotecniaScene(state.wishes);
+        }
+
+        // ESCENARIO 1: UVAS / GRAPES
+        function buildUvasScene(wishes) {
+            const stemMat = new THREE.MeshStandardMaterial({ color: 0x713f12, roughness: 0.72, metalness: 0.1 });
+            const mainStem = new THREE.CatmullRomCurve3([
+                new THREE.Vector3(0, -0.5, 0),
+                new THREE.Vector3(0, 1.15, 0),
+                new THREE.Vector3(0.08, 1.85, 0.05),
+                new THREE.Vector3(0.32, 2.38, -0.05)
+            ]);
+            rootGroup.add(new THREE.Mesh(new THREE.TubeGeometry(mainStem, 22, 0.068, 10, false), stemMat));
+
+            // Moño dorado
+            const ribbonMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0x92400e, emissiveIntensity: 0.45, roughness: 0.25, metalness: 0.85 });
+            const knot = new THREE.Mesh(new THREE.SphereGeometry(0.13, 14, 14), ribbonMat);
+            knot.position.set(0.08, 1.92, 0.08);
+            rootGroup.add(knot);
+
+            const loopGeo = new THREE.TorusGeometry(0.22, 0.055, 10, 22);
+            const leftLoop = new THREE.Mesh(loopGeo, ribbonMat);
+            leftLoop.position.set(-0.14, 1.96, 0.08); leftLoop.rotation.set(0.2, 0.3, 0.35); leftLoop.scale.set(1.2, 0.75, 0.6);
+            rootGroup.add(leftLoop);
+            const rightLoop = new THREE.Mesh(loopGeo, ribbonMat);
+            rightLoop.position.set(0.3, 1.96, 0.08); rightLoop.rotation.set(0.2, -0.3, -0.35); rightLoop.scale.set(1.2, 0.75, 0.6);
+            rootGroup.add(rightLoop);
+
+            [-1, 1].forEach(side => {
+                const tail = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.52, 0.02), ribbonMat);
+                tail.position.set(0.08 + side * 0.14, 1.66, 0.11);
+                tail.rotation.z = side * 0.28;
+                rootGroup.add(tail);
+            });
+
+            // Zarcillos rizados
+            const tendrilMat = new THREE.MeshStandardMaterial({ color: 0x4ade80, roughness: 0.45 });
+            [-1, 1].forEach(side => {
+                const pts = [];
+                for (let i = 0; i <= 24; i++) {
+                    const p = i / 24;
+                    const a = p * Math.PI * 4.5 * side;
+                    const r = 0.14 * (1 - p * 0.45);
+                    pts.push(new THREE.Vector3(side * (0.28 + p * 0.85) + Math.cos(a) * r, 1.72 - p * 0.35 + Math.sin(a) * r, Math.sin(a) * r));
+                }
+                rootGroup.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 28, 0.018, 6, false), tendrilMat));
+            });
+
+            // Hojas de vid
+            const leafShape = new THREE.Shape();
+            leafShape.moveTo(0, 0);
+            leafShape.quadraticCurveTo(0.45, 0.42, 0.98, 0.12);
+            leafShape.quadraticCurveTo(0.58, -0.34, 0, 0);
+            const leafGeo = new THREE.ExtrudeGeometry(leafShape, { depth: 0.03, bevelEnabled: true, bevelThickness: 0.015, bevelSize: 0.015, bevelSegments: 2 });
+            const leafMat = new THREE.MeshStandardMaterial({ color: 0x22c55e, roughness: 0.38, metalness: 0.2, emissive: 0x052e16, emissiveIntensity: 0.3 });
+
+            [
+                { pos: [0.02, 1.7, 0], rot: [0.35, 0.2, 2.65], s: 1.15 },
+                { pos: [0.06, 1.82, 0.05], rot: [-0.25, -0.3, 0.32], s: 1.05 },
+                { pos: [-0.04, 1.52, -0.1], rot: [0.5, 1.4, 1.8], s: 0.85 }
+            ].forEach(cfg => {
+                const l = new THREE.Mesh(leafGeo, leafMat);
+                l.position.set(...cfg.pos); l.rotation.set(...cfg.rot); l.scale.setScalar(cfg.s);
+                rootGroup.add(l);
+            });
+
+            // Destellos flotando
+            const sparkleGeo = new THREE.OctahedronGeometry(0.055, 0);
+            for (let i = 0; i < 16; i++) {
+                const sm = new THREE.Mesh(sparkleGeo, new THREE.MeshBasicMaterial({ color: i % 2 === 0 ? 0xe879f9 : 0xfde047, transparent: true, opacity: 0.75 }));
+                const a = (i / 16) * Math.PI * 2;
+                const rad = 1.25 + (i % 3) * 0.42;
+                const y = -0.7 + (i % 5) * 0.65;
+                sm.position.set(Math.cos(a) * rad, y, Math.sin(a) * rad);
+                rootGroup.add(sm);
+                floatingSparkles.push({ mesh: sm, baseY: y, phase: i * 0.8 });
+            }
+
+            if (!wishes || wishes.length === 0) return;
+
+            const positions = [];
+            const layers = [
+                { y: 1.05, r: 0.72, n: 5 },
+                { y: 0.35, r: 0.56, n: 4 },
+                { y: -0.35, r: 0.34, n: 2 },
+                { y: -0.95, r: 0.0, n: 1 }
+            ];
+            layers.forEach((L, li) => {
+                for (let i = 0; i < L.n; i++) {
+                    const a = (i / L.n) * Math.PI * 2 + li * 0.55;
+                    positions.push(new THREE.Vector3(Math.cos(a) * L.r, L.y, Math.sin(a) * L.r));
+                }
+            });
+            for (let i = 12; i < wishes.length; i++) {
+                const ex = i - 12;
+                const a = ex * 1.18;
+                const y = 1.15 - (ex % 6) * 0.36;
+                const r = Math.max(0.38, 0.94 + Math.floor(ex / 6) * 0.32 - (1.15 - y) * 0.22);
+                positions.push(new THREE.Vector3(Math.cos(a) * r, y, Math.sin(a) * r));
+            }
+
+            const grapeGeo = new THREE.SphereGeometry(0.35, 26, 22);
+            const haloGeo = new THREE.TorusGeometry(0.4, 0.018, 8, 28);
+            const starGeo = new THREE.OctahedronGeometry(0.11, 0);
+
+            wishes.forEach((wish, idx) => {
+                const opened = Boolean(wish.opened);
+                const mat = opened
+                    ? new THREE.MeshPhysicalMaterial({
+                        color: 0xfde047, emissive: 0xd97706, emissiveIntensity: 0.7,
+                        roughness: 0.08, metalness: 0.35, clearcoat: 1.0, transparent: true, opacity: 0.92
+                    })
+                    : new THREE.MeshPhysicalMaterial({
+                        color: 0x9333ea, emissive: 0x581c87, emissiveIntensity: 0.65,
+                        roughness: 0.14, metalness: 0.15, clearcoat: 1.0, transparent: true, opacity: 0.97
+                    });
+
+                const mesh = new THREE.Mesh(grapeGeo, mat);
+                mesh.position.copy(positions[idx]);
+                mesh.scale.set(1, 1.14, 1);
+                mesh.userData = { wish, type: 'uvas', idx };
+
+                if (opened) {
+                    const star = new THREE.Mesh(starGeo, new THREE.MeshBasicMaterial({ color: 0xffffff }));
+                    star.position.set(0, 0.44, 0);
+                    mesh.add(star);
+                    floatingSparkles.push({ mesh: star, baseY: 0.44, phase: idx });
+                } else {
+                    const halo = new THREE.Mesh(haloGeo, new THREE.MeshBasicMaterial({ color: 0xe879f9, transparent: true, opacity: 0.42 }));
+                    halo.rotation.x = Math.PI / 2;
+                    mesh.add(halo);
+                }
+
+                rootGroup.add(mesh);
+                interactiveObjects.push(mesh);
+            });
+        }
+
+        // ESCENARIO 2: GALA
+        function createChampagneFlute(opened = false) {
+            const g = new THREE.Group();
+            const glassMat = new THREE.MeshPhysicalMaterial({
+                color: 0xfef3c7, roughness: 0.08, metalness: 0.1, transparent: true, opacity: 0.84, clearcoat: 1.0
+            });
+            const goldMat = new THREE.MeshStandardMaterial({
+                color: 0xfbbf24, emissive: 0x78350f, emissiveIntensity: 0.38, roughness: 0.2, metalness: 0.88
+            });
+
+            const base = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.31, 0.045, 22), goldMat);
+            base.position.y = -0.95; g.add(base);
+            const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.036, 0.85, 12), goldMat);
+            stem.position.y = -0.5; g.add(stem);
+            const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.12, 1.05, 22, 1, true), glassMat);
+            bowl.position.y = 0.44; g.add(bowl);
+
+            const liqHeight = opened ? 0.36 : 0.78;
+            const liqY = opened ? 0.12 : 0.33;
+            const liquid = new THREE.Mesh(
+                new THREE.CylinderGeometry(opened ? 0.17 : 0.22, 0.11, liqHeight, 20),
+                new THREE.MeshStandardMaterial({
+                    color: 0xfde047, emissive: 0xd97706, emissiveIntensity: 0.62,
+                    roughness: 0.14, metalness: 0.3, transparent: true, opacity: 0.92
+                })
+            );
+            liquid.position.y = liqY; g.add(liquid);
+
+            if (opened) {
+                const cardGroup = new THREE.Group();
+                const card = new THREE.Mesh(
+                    new THREE.BoxGeometry(0.32, 0.22, 0.025),
+                    new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xd97706, emissiveIntensity: 0.45, roughness: 0.3, metalness: 0.6 })
+                );
+                cardGroup.add(card);
+                cardGroup.position.set(0.21, 0.96, 0);
+                cardGroup.rotation.z = -0.35;
+                cardGroup.rotation.y = 0.25;
+                g.add(cardGroup);
+            }
+
+            const hit = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 2.2, 10), new THREE.MeshBasicMaterial({ visible: false }));
+            g.add(hit);
+            return { group: g, hit };
+        }
+
+        function buildGalaScene(wishes) {
+            const baseSurface = new THREE.Mesh(
+                new THREE.CylinderGeometry(3.2, 3.4, 0.14, 48),
+                new THREE.MeshStandardMaterial({ color: 0x120d06, roughness: 0.32, metalness: 0.65 })
+            );
+            baseSurface.position.y = -1.16;
+            rootGroup.add(baseSurface);
+
+            const tray = new THREE.Mesh(
+                new THREE.CylinderGeometry(2.15, 2.05, 0.08, 44),
+                new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0x78350f, emissiveIntensity: 0.25, roughness: 0.16, metalness: 0.92 })
+            );
+            tray.position.y = -1.04;
+            rootGroup.add(tray);
+
+            const trayRim = new THREE.Mesh(
+                new THREE.TorusGeometry(2.15, 0.055, 12, 64),
+                new THREE.MeshStandardMaterial({ color: 0xfde047, roughness: 0.15, metalness: 0.95 })
+            );
+            trayRim.rotation.x = Math.PI / 2; trayRim.position.y = -0.98;
+            rootGroup.add(trayRim);
+
+            // Botella de champaña
+            const bottle = new THREE.Group();
+            const bGlass = new THREE.MeshStandardMaterial({ color: 0x14532d, roughness: 0.18, metalness: 0.35 });
+            const bFoil = new THREE.MeshStandardMaterial({ color: 0xfbbf24, roughness: 0.2, metalness: 0.9 });
+            const bBody = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.3, 1.35, 20), bGlass);
+            bBody.position.y = -0.35; bottle.add(bBody);
+            const bNeck = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.28, 0.55, 20), bGlass);
+            bNeck.position.y = 0.6; bottle.add(bNeck);
+            const bTop = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.45, 16), bFoil);
+            bTop.position.y = 1.05; bottle.add(bTop);
+            const bLabel = new THREE.Mesh(new THREE.CylinderGeometry(0.295, 0.3, 0.42, 20), bFoil);
+            bLabel.position.y = -0.18; bottle.add(bLabel);
+            bottle.position.set(-2.45, -0.05, -0.95);
+            rootGroup.add(bottle);
+
+            // Letrero "2027"
+            const signTex = createTextSignTexture('2027', '#1a1204', '#fde047');
+            const sign = new THREE.Mesh(
+                new THREE.BoxGeometry(1.1, 0.56, 0.06),
+                new THREE.MeshStandardMaterial({ map: signTex, roughness: 0.3, metalness: 0.5 })
+            );
+            sign.position.set(2.25, -0.82, 0.95);
+            sign.rotation.set(-0.22, -0.45, 0);
+            rootGroup.add(sign);
+
+            // Confeti metálico
+            const confGeo = new THREE.CircleGeometry(0.065, 6);
+            const confColors = [0xfde047, 0xfbbf24, 0xffffff, 0xf59e0b];
+            for (let i = 0; i < 28; i++) {
+                const cm = new THREE.Mesh(confGeo, new THREE.MeshBasicMaterial({ color: confColors[i % confColors.length], side: THREE.DoubleSide }));
+                const a = Math.random() * Math.PI * 2;
+                const r = 1.2 + Math.random() * 1.85;
+                cm.position.set(Math.cos(a) * r, -1.07 + (r < 2.1 ? 0.08 : 0), Math.sin(a) * r);
+                cm.rotation.x = -Math.PI / 2;
+                cm.rotation.z = Math.random() * Math.PI;
+                rootGroup.add(cm);
+            }
+
+            if (!wishes || wishes.length === 0) return;
+            const n = wishes.length;
+            wishes.forEach((wish, i) => {
+                const { group, hit } = createChampagneFlute(Boolean(wish.opened));
+                let x = 0, z = 0;
+                if (n > 1) {
+                    const radius = Math.min(1.6, 0.85 + n * 0.08);
+                    const angle = (i / n) * Math.PI * 2;
+                    x = Math.cos(angle) * radius;
+                    z = Math.sin(angle) * radius;
+                }
+                group.position.set(x, -0.02, z);
+                group.userData.basePos = new THREE.Vector3(x, -0.02, z);
+                hit.userData = { wish, type: 'gala', parentGroup: group };
+                rootGroup.add(group);
+                interactiveObjects.push(hit);
+            });
+        }
+
+        // ESCENARIO 3: PIROTECNIA / FIREWORKS
+        function createFireworkRocket(colorHex) {
+            const g = new THREE.Group();
+            const stick = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 1.15, 8), new THREE.MeshStandardMaterial({ color: 0xd6b37c, roughness: 0.8 }));
+            stick.position.y = -0.28; g.add(stick);
+
+            const body = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.15, 0.15, 0.8, 18),
+                new THREE.MeshStandardMaterial({ color: colorHex, emissive: colorHex, emissiveIntensity: 0.28, roughness: 0.3, metalness: 0.35 })
+            );
+            body.position.y = 0.42; g.add(body);
+
+            const cone = new THREE.Mesh(
+                new THREE.ConeGeometry(0.19, 0.4, 18),
+                new THREE.MeshStandardMaterial({ color: 0xfde047, emissive: 0xd97706, emissiveIntensity: 0.35, roughness: 0.25, metalness: 0.5 })
+            );
+            cone.position.y = 1.02; g.add(cone);
+
+            const spark = new THREE.Mesh(new THREE.SphereGeometry(0.075, 8, 8), new THREE.MeshBasicMaterial({ color: 0xfef08a }));
+            spark.position.set(0.12, -0.02, 0.09); g.add(spark);
+            fuseSparks.push({ mesh: spark, phase: Math.random() * 10 });
+
+            const hit = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 2.1, 10), new THREE.MeshBasicMaterial({ visible: false }));
+            hit.position.y = 0.4; g.add(hit);
+            return { group: g, hit };
+        }
+
+        function createFoldedNote(colorHex) {
+            const g = new THREE.Group();
+            const note = new THREE.Mesh(
+                new THREE.BoxGeometry(0.46, 0.05, 0.34),
+                new THREE.MeshStandardMaterial({ color: 0xfef9c3, emissive: 0xd97706, emissiveIntensity: 0.22, roughness: 0.55 })
+            );
+            note.position.y = 0.03; g.add(note);
+
+            const seal = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.065, 0.065, 0.06, 12),
+                new THREE.MeshStandardMaterial({ color: colorHex, emissive: colorHex, emissiveIntensity: 0.4 })
+            );
+            seal.position.set(0, 0.05, 0); g.add(seal);
+
+            const ashGeo = new THREE.CircleGeometry(0.045, 5);
+            for (let i = 0; i < 6; i++) {
+                const a = (i / 6) * Math.PI * 2;
+                const dot = new THREE.Mesh(ashGeo, new THREE.MeshBasicMaterial({ color: i % 2 === 0 ? colorHex : 0x94a3b8, side: THREE.DoubleSide }));
+                dot.position.set(Math.cos(a) * 0.32, 0.01, Math.sin(a) * 0.28);
+                dot.rotation.x = -Math.PI / 2;
+                g.add(dot);
+            }
+
+            const hit = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.45, 0.55), new THREE.MeshBasicMaterial({ visible: false }));
+            hit.position.y = 0.15; g.add(hit);
+            return { group: g, hit };
+        }
+
+        function buildPirotecniaScene(wishes) {
+            const deskTop = new THREE.Mesh(
+                new THREE.BoxGeometry(4.8, 0.22, 2.2),
+                new THREE.MeshStandardMaterial({ color: 0x3f2e21, roughness: 0.72, metalness: 0.15 })
+            );
+            deskTop.position.y = -0.95; rootGroup.add(deskTop);
+
+            const legGeo = new THREE.BoxGeometry(0.16, 1.1, 0.16);
+            const legMat = new THREE.MeshStandardMaterial({ color: 0x261b14, roughness: 0.8 });
+            [[-2.1, -1.5, -0.85], [2.1, -1.5, -0.85], [-2.1, -1.5, 0.85], [2.1, -1.5, 0.85]].forEach(([x, y, z]) => {
+                const leg = new THREE.Mesh(legGeo, legMat);
+                leg.position.set(x, y, z); rootGroup.add(leg);
+            });
+
+            const confColors = [0xef4444, 0x3b82f6, 0x22c55e, 0xfde047, 0xec4899, 0x06b6d4];
+            const confGeo = new THREE.CircleGeometry(0.055, 5);
+            for (let i = 0; i < 30; i++) {
+                const c = new THREE.Mesh(confGeo, new THREE.MeshBasicMaterial({ color: confColors[i % confColors.length], side: THREE.DoubleSide }));
+                c.position.set((Math.random() - 0.5) * 4.3, -0.835, (Math.random() - 0.5) * 1.85);
+                c.rotation.x = -Math.PI / 2; c.rotation.z = Math.random() * Math.PI;
+                rootGroup.add(c);
+            }
+
+            const miniRocket = (col, x, z, ry) => {
+                const m = new THREE.Group();
+                const b = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.45, 12), new THREE.MeshStandardMaterial({ color: col, roughness: 0.4 }));
+                const top = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.2, 12), new THREE.MeshStandardMaterial({ color: 0xfde047 }));
+                top.position.y = 0.32; m.add(b, top);
+                m.rotation.z = Math.PI / 2; m.rotation.y = ry;
+                m.position.set(x, -0.76, z);
+                rootGroup.add(m);
+            };
+            miniRocket(0xef4444, -1.75, 0.68, 0.35);
+            miniRocket(0x38bdf8, -1.55, 0.82, -0.2);
+
+            const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.14, 0.42, 16), new THREE.MeshStandardMaterial({ color: 0x7c3aed, roughness: 0.35 }));
+            cup.position.set(1.95, -0.63, -0.68);
+            rootGroup.add(cup);
+            for (let i = 0; i < 4; i++) {
+                const sp = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.72, 6), new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.8 }));
+                sp.position.set(1.95 + (i - 1.5) * 0.05, -0.35, -0.68 + (i % 2) * 0.04);
+                sp.rotation.z = (i - 1.5) * 0.12;
+                rootGroup.add(sp);
+            }
+
+            const matchbox = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.12, 0.28), new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.6 }));
+            matchbox.position.set(1.85, -0.78, 0.68); matchbox.rotation.y = -0.4;
+            rootGroup.add(matchbox);
+
+            if (!wishes || wishes.length === 0) return;
+
+            const colors = [0xef4444, 0x3b82f6, 0x22c55e, 0xf59e0b, 0xec4899, 0xa855f7, 0x06b6d4];
+            const total = wishes.length;
+            wishes.forEach((wish, i) => {
+                const col = colors[i % colors.length];
+                const colsPerRow = 5;
+                const row = Math.floor(i / colsPerRow);
+                const colIdx = i % colsPerRow;
+                const countInRow = Math.min(colsPerRow, total - row * colsPerRow);
+                const slotX = (colIdx - (countInRow - 1) / 2) * 0.72;
+                const slotZ = (row - 0.25) * 0.56;
+
+                if (wish.opened) {
+                    const { group, hit } = createFoldedNote(col);
+                    group.position.set(slotX, -0.84, slotZ);
+                    group.rotation.y = (i % 3 - 1) * 0.22;
+                    hit.userData = { wish, type: 'pirotecnia', opened: true, parentGroup: group, colorHex: col, slotPos: new THREE.Vector3(slotX, -0.15, slotZ) };
+                    rootGroup.add(group);
+                    interactiveObjects.push(hit);
+                } else {
+                    const { group, hit } = createFireworkRocket(col);
+                    group.position.set(slotX, -0.15, slotZ);
+                    group.rotation.z = ((i % 3) - 1) * 0.03;
+                    hit.userData = { wish, type: 'pirotecnia', opened: false, parentGroup: group, colorHex: col, slotPos: new THREE.Vector3(slotX, -0.15, slotZ) };
+                    rootGroup.add(group);
+                    interactiveObjects.push(hit);
+                }
+            });
+        }
+
+        function spawnBurst(origin, colors = [0xfde047, 0xc084fc, 0x38bdf8, 0xf472b6], count = 42) {
+            if (!scene) return;
+            const geo = new THREE.SphereGeometry(0.055, 6, 6);
+            for (let i = 0; i < count; i++) {
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 1 }));
+                m.position.copy(origin);
+                const theta = Math.random() * Math.PI * 2;
+                const phi = Math.random() * Math.PI;
+                const spd = 0.05 + Math.random() * 0.095;
+                m.userData = {
+                    vx: Math.sin(phi) * Math.cos(theta) * spd,
+                    vy: Math.cos(phi) * spd,
+                    vz: Math.sin(phi) * Math.sin(theta) * spd,
+                    life: 1.0
+                };
+                scene.add(m);
+                burstParticles.push(m);
+            }
+        }
+
+        async function markWishAsOpened(wish) {
+            if (!wish || wish.opened) return;
+            wish.opened = true;
+            if (db && state.currentSpace && wish.id) {
+                try {
+                    await withTimeout(updateDoc(doc(db, 'spaces', state.currentSpace.code, 'wishes', wish.id), { opened: true }), 10000);
+                } catch (e) { console.warn('Could not persist opened:', e); }
+            }
+        }
+
+        function triggerRevealAnimation(type, wish, targetGroup, originPos, colorHex, slotPos) {
+            const ctxObj = { wish, type, colorHex: colorHex || 0xec4899, slotPos: slotPos || new THREE.Vector3(0, -0.15, 0) };
+
+            if (type === 'uvas') {
+                sound.playOpenUvas();
+                const flash = document.getElementById('flash-overlay');
+                flash.classList.add('active');
+                setTimeout(() => flash.classList.remove('active'), 170);
+                spawnBurst(originPos, [0xe879f9, 0xfde047, 0xffffff], 36);
+                markWishAsOpened(wish);
+                setTimeout(() => { rebuild3DScene(); openReadWishModal(ctxObj); }, 260);
+            } else if (type === 'gala') {
+                sound.playOpenGala();
+                if (targetGroup) activeClinkAnim = { group: targetGroup, basePos: targetGroup.position.clone(), t: 0 };
+                spawnBurst(new THREE.Vector3(0, 0.85, 0), [0xfde047, 0xfbbf24, 0xffffff], 32);
+                markWishAsOpened(wish);
+                setTimeout(() => { rebuild3DScene(); openReadWishModal(ctxObj); }, 420);
+            } else if (type === 'pirotecnia') {
+                sound.playOpenPirotecnia();
+                let rocketGroup = targetGroup;
+                if (!rocketGroup) {
+                    const temp = createFireworkRocket(ctxObj.colorHex);
+                    temp.group.position.copy(ctxObj.slotPos);
+                    rootGroup.add(temp.group);
+                    rocketGroup = temp.group;
+                }
+                activeRocketAnim = {
+                    group: rocketGroup,
+                    startY: rocketGroup.position.y,
+                    t: 0,
+                    colorHex: ctxObj.colorHex,
+                    ctxObj,
+                    exploded: false
+                };
+            }
+        }
+
+        function checkHover(cx, cy) {
+            if (!camera || !raycaster || interactiveObjects.length === 0) return;
+            raycaster.setFromCamera(pointer, camera);
+            const hits = raycaster.intersectObjects(interactiveObjects, false);
+            const tip = document.getElementById('obj-tooltip');
+            if (hits.length > 0) {
+                hoveredObj = hits[0].object;
+                document.getElementById('three-container').style.cursor = 'pointer';
+                const { wish } = hoveredObj.userData;
+                document.getElementById('tooltip-icon').textContent = wish?.symbol || '✨';
+                document.getElementById('tooltip-sender').textContent = wish?.author || t('labelWishAnon');
+                document.getElementById('tooltip-status').textContent = wish?.opened
+                    ? t('tipRead')
+                    : (isUnlocked() ? t('tipOpen') : t('tipSealed'));
+                tip.style.left = `${cx}px`; tip.style.top = `${cy}px`;
+                tip.classList.remove('hidden'); tip.style.opacity = '1';
+            } else {
+                hoveredObj = null;
+                document.getElementById('three-container').style.cursor = isDragging ? 'grabbing' : 'grab';
+                hideTooltip();
+            }
+        }
+
+        function hideTooltip() {
+            const tip = document.getElementById('obj-tooltip');
+            if (!tip) return;
+            tip.style.opacity = '0'; tip.classList.add('hidden');
+        }
+
+        function handle3DClick() {
+            if (!camera || !raycaster || interactiveObjects.length === 0) return;
+            raycaster.setFromCamera(pointer, camera);
+            const hits = raycaster.intersectObjects(interactiveObjects, false);
+            if (hits.length === 0) return;
+
+            const obj = hits[0].object;
+            const { wish, type, parentGroup, colorHex, slotPos } = obj.userData;
+            if (!wish) return;
+
+            if (!isUnlocked()) {
+                sound.playLock();
+                openSealedModal(wish);
+                return;
+            }
+
+            if (!state.isOwner) {
+                sound.playLock();
+                showToast(t('toastOwnerOnly'), 'info');
+                return;
+            }
+
+            if (wish.opened) {
+                openReadWishModal({ wish, type, colorHex: colorHex || 0xec4899, slotPos: slotPos || new THREE.Vector3(0, -0.15, 0) });
+                return;
+            }
+
+            triggerRevealAnimation(type, wish, parentGroup, obj.getWorldPosition(new THREE.Vector3()), colorHex, slotPos);
+        }
+
+        function animate3D() {
+            requestAnimationFrame(animate3D);
+            if (!renderer || !scene || !camera) return;
+            const time = Date.now() * 0.001;
+
+            if (rootGroup) {
+                if (!isDragging) targetRotY += 0.0036;
+                rootGroup.rotation.y += (targetRotY - rootGroup.rotation.y) * 0.1;
+                rootGroup.rotation.x += (targetRotX - rootGroup.rotation.x) * 0.1;
+                rootGroup.position.y = (state.currentSpace?.theme === 'uvas') ? Math.sin(time * 1.4) * 0.08 : 0;
+            }
+
+            fuseSparks.forEach(s => {
+                s.mesh.scale.setScalar(Math.max(0.25, 0.72 + Math.sin(time * 24 + s.phase) * 0.48));
+            });
+
+            floatingSparkles.forEach(s => {
+                s.mesh.position.y = s.baseY + Math.sin(time * 2.2 + s.phase) * 0.08;
+                s.mesh.rotation.y = time * 1.8 + s.phase;
+            });
+
+            if (activeClinkAnim) {
+                activeClinkAnim.t += 0.065;
+                const s = Math.sin(activeClinkAnim.t * Math.PI);
+                activeClinkAnim.group.position.x = activeClinkAnim.basePos.x * (1 - s * 0.45);
+                activeClinkAnim.group.position.z = activeClinkAnim.basePos.z * (1 - s * 0.45);
+                activeClinkAnim.group.position.y = activeClinkAnim.basePos.y + s * 0.36;
+                if (activeClinkAnim.t >= 1) {
+                    activeClinkAnim.group.position.copy(activeClinkAnim.basePos);
+                    activeClinkAnim = null;
+                }
+            }
+
+            if (activeRocketAnim) {
+                activeRocketAnim.t += 0.036;
+                activeRocketAnim.group.position.y += 0.21;
+                if (activeRocketAnim.t >= 0.65 && !activeRocketAnim.exploded) {
+                    activeRocketAnim.exploded = true;
+                    const pos = activeRocketAnim.group.getWorldPosition(new THREE.Vector3());
+                    spawnBurst(pos, [activeRocketAnim.colorHex, 0xfde047, 0x38bdf8, 0xf472b6, 0x22c55e], 58);
+                    const ctxObj = activeRocketAnim.ctxObj;
+                    markWishAsOpened(ctxObj.wish);
+                    activeRocketAnim = null;
+                    setTimeout(() => { rebuild3DScene(); openReadWishModal(ctxObj); }, 280);
+                }
+            }
+
+            for (let i = burstParticles.length - 1; i >= 0; i--) {
+                const p = burstParticles[i];
+                p.position.x += p.userData.vx;
+                p.position.y += p.userData.vy;
+                p.position.z += p.userData.vz;
+                p.userData.vy -= 0.0022;
+                p.userData.life -= 0.02;
+                p.material.opacity = Math.max(0, p.userData.life);
+                if (p.userData.life <= 0) { scene.remove(p); burstParticles.splice(i, 1); }
+            }
+
+            if (starField) starField.rotation.y = time * 0.018;
+            renderer.render(scene, camera);
+        }
+
+        // =========================================================================
+        // 7. FOTO COMPRIMIDA (200x200 JPEG 0.7) Y TARJETA VIRAL 9:16 BILINGÜE
+        // =========================================================================
+        function compressProfilePhoto(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const size = 200;
+                        const canvas = document.createElement('canvas');
+                        canvas.width = size; canvas.height = size;
+                        const ctx = canvas.getContext('2d');
+                        const minSide = Math.min(img.width, img.height);
+                        ctx.drawImage(img, (img.width - minSide) / 2, (img.height - minSide) / 2, minSide, minSide, 0, 0, size, size);
+                        resolve(canvas.toDataURL('image/jpeg', 0.7));
+                    };
+                    img.onerror = reject;
+                    img.src = ev.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function generateStoryCardForSpace(spaceObj, wishesCount = 0) {
+            if (!spaceObj) return;
+            const canvas = document.createElement('canvas');
+            canvas.width = 1080; canvas.height = 1920;
+            const ctx = canvas.getContext('2d');
+
+            const theme = spaceObj.theme || 'uvas';
+            const grad = ctx.createLinearGradient(0, 0, 1080, 1920);
+            if (theme === 'uvas') { grad.addColorStop(0, '#3b0764'); grad.addColorStop(0.5, '#1e0b36'); grad.addColorStop(1, '#090312'); }
+            else if (theme === 'gala') { grad.addColorStop(0, '#452b05'); grad.addColorStop(0.5, '#1a1204'); grad.addColorStop(1, '#070502'); }
+            else { grad.addColorStop(0, '#311042'); grad.addColorStop(0.5, '#0c1c42'); grad.addColorStop(1, '#040814'); }
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, 1080, 1920);
+
+            for (let i = 0; i < 120; i++) {
+                ctx.fillStyle = `rgba(253, 224, 71, ${0.15 + Math.random() * 0.65})`;
+                ctx.beginPath();
+                ctx.arc(Math.random() * 1080, Math.random() * 1920, 1.5 + Math.random() * 3.5, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            ctx.strokeStyle = 'rgba(251, 191, 36, 0.38)';
+            ctx.lineWidth = 4;
+            ctx.strokeRect(56, 56, 968, 1808);
+
+            ctx.fillStyle = '#fde047';
+            ctx.font = 'bold 42px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(t('storyTop'), 540, 200);
+
+            const cx = 540, cy = 490, r = 165;
+            ctx.save();
+            ctx.beginPath(); ctx.arc(cx, cy, r + 10, 0, Math.PI * 2); ctx.fillStyle = '#fbbf24'; ctx.fill();
+            ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.clip();
+            if (spaceObj.photoData) {
+                await new Promise(res => {
+                    const img = new Image();
+                    img.onload = () => { ctx.drawImage(img, cx - r, cy - r, r * 2, r * 2); res(); };
+                    img.onerror = res;
+                    img.src = spaceObj.photoData;
+                });
+            } else {
+                ctx.fillStyle = '#2e1065';
+                ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
+                ctx.fillStyle = '#ffffff';
+                ctx.font = '140px sans-serif';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(theme === 'uvas' ? '🍇' : theme === 'gala' ? '🥂' : '🎆', cx, cy + 10);
+            }
+            ctx.restore();
+
+            ctx.textBaseline = 'alphabetic';
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 62px "Playfair Display", serif';
+            ctx.fillText(t('spaceTitle')(spaceObj.ownerName), 540, 795);
+
+            ctx.fillStyle = 'rgba(255,255,255,0.12)';
+            ctx.fillRect(210, 865, 660, 100);
+            ctx.fillStyle = '#fde047';
+            ctx.font = 'bold 42px Inter, sans-serif';
+            ctx.fillText(t('storySaved')(wishesCount), 540, 930);
+
+            ctx.fillStyle = '#f8fafc';
+            ctx.font = 'bold 54px Inter, sans-serif';
+            ctx.fillText(t('storyCta1'), 540, 1135);
+            ctx.fillText(t('storyCta2'), 540, 1215);
+
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '34px Inter, sans-serif';
+            ctx.fillText(t('storyCodeLbl'), 540, 1405);
+            ctx.fillStyle = '#fde047';
+            ctx.font = 'bold 74px monospace';
+            ctx.fillText(spaceObj.code, 540, 1500);
+
+            ctx.fillStyle = 'rgba(255,255,255,0.6)';
+            ctx.font = '30px Inter, sans-serif';
+            ctx.fillText(t('storyFoot'), 540, 1740);
+
+            state.lastStoryDataUrl = canvas.toDataURL('image/png');
+            document.getElementById('story-preview-img').src = state.lastStoryDataUrl;
+        }
+
+        async function openShareModalFor(spaceObj, isOwnerFlag, wishesCount = 0) {
+            if (!spaceObj) return;
+            const pubUrl = getPublicUrl(spaceObj.code);
+            document.getElementById('share-public-code').textContent = spaceObj.code;
+            const waText = encodeURIComponent(t('waShareMsg')(spaceObj.ownerName, spaceObj.code, pubUrl));
+            document.getElementById('link-share-whatsapp').href = `https://wa.me/?text=${waText}`;
+            document.getElementById('share-private-box').classList.toggle('hidden', !isOwnerFlag || !spaceObj.ownerKey);
+            state.shareTargetSpace = spaceObj;
+            await generateStoryCardForSpace(spaceObj, wishesCount);
+            openModal('modal-share');
+        }
+
+        // =========================================================================
+        // 8. OPERACIONES CON FIRESTORE
+        // =========================================================================
+        function generateShortCode() {
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+            let code = 'UVAS-';
+            for (let i = 0; i < 4; i++) code += chars[Math.floor(Math.random() * chars.length)];
+            return code;
+        }
+
+        function generateOwnerKey() {
+            return Array.from(crypto.getRandomValues(new Uint8Array(12)))
+                .map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        async function loadSpaceByCode(spaceCode, providedKey = null, notifyRecovery = false) {
+            if (!db) { showErrorBanner(t('errLoadFallback')); return; }
+            const cleanCode = spaceCode.trim().toUpperCase();
+            hideErrorBanner();
+            try {
+                const snap = await withTimeout(getDoc(doc(db, 'spaces', cleanCode)), 10000);
+                if (!snap.exists()) {
+                    showToast(t('toastNotFound')(cleanCode), 'error');
+                    return;
+                }
+                const data = snap.data();
+                state.currentSpace = { code: cleanCode, ...data };
+
+                const saved = getSavedSingleSpace();
+                const savedKey = (saved && saved.code === cleanCode) ? saved.ownerKey : null;
+                const matchedKey = (providedKey && providedKey === data.ownerKey)
+                    ? providedKey
+                    : (savedKey && savedKey === data.ownerKey ? savedKey : null);
+
+                state.isOwner = Boolean(matchedKey);
+                if (state.isOwner) {
+                    saveSingleSpace({ code: cleanCode, ownerKey: matchedKey, ownerName: data.ownerName, theme: data.theme, photoData: data.photoData });
+                    if (notifyRecovery && providedKey) showToast(t('toastOwnerRecovered'), 'success');
+                }
+
+                safeUpdateUrl(state.isOwner ? getPrivateUrl(cleanCode, matchedKey) : getPublicUrl(cleanCode));
+                applyTheme(data.theme);
+                renderSpaceHeader();
+                showView('space');
+
+                if (state.unsubscribeWishes) state.unsubscribeWishes();
+                const wishesRef = collection(db, 'spaces', cleanCode, 'wishes');
+                state.unsubscribeWishes = onSnapshot(wishesRef, (qs) => {
+                    const list = [];
+                    qs.forEach(d => list.push({ id: d.id, ...d.data() }));
+                    list.sort((a, b) => (a.createdAt?.seconds || 0) - (b.createdAt?.seconds || 0));
+                    state.wishes = list;
+                    renderSpaceHeader();
+                    rebuild3DScene();
+                }, (err) => {
+                    const errText = formatFirebaseError(err, 'errSyncFallback');
+                    showErrorBanner(errText); showToast(errText, 'error');
+                });
+            } catch (err) {
+                const errText = formatFirebaseError(err, 'errLoadFallback');
+                showErrorBanner(errText); showToast(errText, 'error');
+            }
+        }
+
+        // =========================================================================
+        // 9. CONTROL DE VISTAS, MODALES Y TÍTULO DINÁMICO
+        // =========================================================================
+        function openModal(id) {
+            const el = document.getElementById(id);
+            if (el) el.classList.remove('hidden');
+            update3DPointerEvents();
+        }
+
+        function closeAllModals() {
+            ['modal-add-wish', 'modal-sealed-wish', 'modal-read-wish', 'modal-share', 'modal-donate']
+                .forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
+            update3DPointerEvents();
+        }
+
+        function showView(v) {
+            state.activeView = v;
+            document.getElementById('view-home').classList.toggle('hidden', v !== 'home');
+            document.getElementById('view-space').classList.toggle('hidden', v !== 'space');
+            if (v === 'space') {
+                setTimeout(() => { initThreeSafe(); resizeThree(); rebuild3DScene(); update3DPointerEvents(); }, 40);
+            } else {
+                if (state.unsubscribeWishes) { state.unsubscribeWishes(); state.unsubscribeWishes = null; }
+                safeUpdateUrl(window.location.pathname);
+                applyTheme(state.selectedTheme);
+                renderHomeOwnerCard();
+                updateHomeDynamicTitle();
+                update3DPointerEvents();
+            }
+        }
+
+        function updateHomeDynamicTitle() {
+            const saved = getSavedSingleSpace();
+            const input = document.getElementById('input-owner-name');
+            const name = saved ? saved.ownerName : (input ? input.value.trim() : '');
+            const displayTarget = name || '2027';
+            const homeH2 = document.getElementById('home-dynamic-title');
+            const brandH1 = document.getElementById('brand-header-title');
+            if (homeH2) homeH2.innerHTML = t('homeDynamicHtml')(displayTarget);
+            if (brandH1 && state.activeView === 'home') {
+                brandH1.textContent = name ? t('spaceTitle')(name) : t('brandDefault');
+            }
+            if (state.activeView === 'home') {
+                document.title = `${name ? t('spaceTitle')(name) : t('brandDefault')} — ${t('brandSub')}`;
+            }
+        }
+
+        function renderSpaceHeader() {
+            if (!state.currentSpace) return;
+            const s = state.currentSpace;
+            const formalTitle = t('spaceTitle')(s.ownerName);
+            document.title = `${formalTitle} — 2027`;
+            document.getElementById('brand-header-title').textContent = formalTitle;
+            document.getElementById('space-code-badge').textContent = s.code;
+            document.getElementById('space-title').textContent = formalTitle;
+            document.getElementById('space-subtitle').textContent = t('countSub')(state.wishes.length, s.theme);
+
+            const avatar = document.getElementById('space-avatar');
+            if (s.photoData) {
+                avatar.innerHTML = `<img src="${s.photoData}" alt="${escapeHtml(s.ownerName)}" class="w-full h-full object-cover">`;
+            } else {
+                avatar.textContent = s.theme === 'uvas' ? '🍇' : s.theme === 'gala' ? '🥂' : '🎆';
+            }
+
+            const badge = document.getElementById('space-role-badge');
+            if (isUnlocked()) {
+                badge.textContent = state.isOwner ? t('roleOwnerOpen') : t('roleGuestOpen');
+            } else {
+                badge.textContent = state.isOwner ? t('roleOwnerLocked') : t('roleGuestLocked');
+            }
+
+            document.getElementById('owner-backup-bar').classList.toggle('hidden', !state.isOwner);
+            document.getElementById('guest-viral-cta').classList.toggle('hidden', state.isOwner);
+        }
+
+        function openAddWishModal() {
+            document.getElementById('form-add-wish').reset();
+            document.getElementById('input-wish-author').disabled = false;
+            document.getElementById('wish-char-count').textContent = '0';
+            openModal('modal-add-wish');
+        }
+
+        function openSealedModal(wish) {
+            document.getElementById('sealed-wish-author').textContent = `${t('fromPrefix')} ${wish.author || t('labelWishAnon')} ${wish.symbol || '✨'}`;
+            openModal('modal-sealed-wish');
+            const card = document.getElementById('sealed-card');
+            card.classList.remove('animate-shake');
+            void card.offsetWidth;
+            card.classList.add('animate-shake');
+        }
+
+        function openReadWishModal(ctxObj) {
+            state.currentReadContext = ctxObj;
+            const wish = ctxObj.wish;
+            document.getElementById('read-wish-icon').textContent = wish.symbol || '🥂';
+            document.getElementById('read-wish-author').textContent = `${t('fromPrefix')} ${wish.author || t('labelWishAnon')}`;
+            document.getElementById('read-wish-message').textContent = wish.message || wish.text || '';
+            document.getElementById('btn-replay-rocket').classList.toggle('hidden', ctxObj.type !== 'pirotecnia');
+            openModal('modal-read-wish');
+        }
+
+        function updateCountdown() {
+            const diff = UNLOCK_TIMESTAMP - Date.now();
+            const topCd = document.getElementById('top-countdown');
+            if (diff <= 0) {
+                ['cd-days', 'cd-hours', 'cd-mins', 'cd-secs'].forEach(id => document.getElementById(id).textContent = '00');
+                document.getElementById('countdown-label').textContent = t('cdLabelUnlocked');
+                document.getElementById('sealed-countdown-text').textContent = t('happy2027');
+                if (topCd) topCd.textContent = t('happy2027');
+                renderSpaceHeader();
+                return;
+            }
+            document.getElementById('countdown-label').textContent = t('cdLabelLocked');
+            const d = String(Math.floor(diff / 86400000)).padStart(2, '0');
+            const h = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+            const m = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+            const s = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+            document.getElementById('cd-days').textContent = d;
+            document.getElementById('cd-hours').textContent = h;
+            document.getElementById('cd-mins').textContent = m;
+            document.getElementById('cd-secs').textContent = s;
+            const compact = `${d}d ${h}h ${m}m ${s}s`;
+            document.getElementById('sealed-countdown-text').textContent = compact;
+            if (topCd) topCd.textContent = compact;
+        }
+
+        // =========================================================================
+        // 10. EVENTOS DE INTERFAZ (INDEPENDIENTES Y BLINDADOS)
+        // =========================================================================
+        function initUIEventsSafe() {
+            try {
+                document.getElementById('btn-lang-es').addEventListener('click', () => setLanguage('es'));
+                document.getElementById('btn-lang-en').addEventListener('click', () => setLanguage('en'));
+
+                const nameInput = document.getElementById('input-owner-name');
+                if (nameInput) nameInput.addEventListener('input', updateHomeDynamicTitle);
+
+                const photoInput = document.getElementById('photoInput');
+                if (photoInput) {
+                    photoInput.addEventListener('change', async (e) => {
+                        const file = e.target.files?.[0];
+                        if (!file) return;
+                        try {
+                            const b64 = await compressProfilePhoto(file);
+                            state.pendingPhotoData = b64;
+                            document.getElementById('photo-preview-box').innerHTML = `<img src="${b64}" class="w-full h-full object-cover" alt="Photo">`;
+                            showToast(t('toastPhotoOk'), 'success');
+                        } catch (err) {
+                            showToast(t('toastPhotoErr'), 'info');
+                        }
+                    });
+                }
+
+                document.querySelectorAll('.theme-option').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        state.selectedTheme = btn.dataset.theme;
+                        applyTheme(state.selectedTheme);
+                        document.querySelectorAll('.theme-option').forEach(b => {
+                            b.className = 'theme-option p-2.5 rounded-2xl border border-white/10 bg-white/5 hover:bg-white/10 text-center transition-all';
+                        });
+                        btn.className = 'theme-option p-2.5 rounded-2xl border border-amber-400 bg-amber-400/20 text-center transition-all';
+                    });
+                });
+
+                document.getElementById('btn-enter-my-space').addEventListener('click', () => {
+                    const saved = getSavedSingleSpace();
+                    if (saved) loadSpaceByCode(saved.code, saved.ownerKey);
+                });
+                document.getElementById('btn-share-my-space-home').addEventListener('click', () => {
+                    const saved = getSavedSingleSpace();
+                    if (saved) openShareModalFor(saved, true, 0);
+                });
+
+                document.getElementById('btn-toggle-music').addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    sound.toggleMusic();
+                });
+
+                document.getElementById('btn-open-donate').addEventListener('click', () => openModal('modal-donate'));
+                document.querySelectorAll('.donate-amt-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        state.selectedDonateAmount = btn.dataset.amount;
+                        document.querySelectorAll('.donate-amt-btn').forEach(b => {
+                            b.className = 'donate-amt-btn p-2.5 rounded-2xl border border-white/10 bg-white/5 hover:bg-white/10 text-center transition-all';
+                        });
+                        btn.className = 'donate-amt-btn p-2.5 rounded-2xl border border-amber-400 bg-amber-400/20 text-center transition-all';
+                        updateDonateLinkText();
+                    });
+                });
+
+                // Crear espacio en Firestore
+                document.getElementById('form-create-space').addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    if (getSavedSingleSpace()) {
+                        showToast(t('toastAlreadyHasSpace'), 'info');
+                        renderHomeOwnerCard();
+                        return;
+                    }
+                    const ownerName = document.getElementById('input-owner-name').value.trim();
+                    if (!ownerName || !db) return;
+
+                    hideErrorBanner();
+                    const btn = document.getElementById('btn-submit-create');
+                    const txt = document.getElementById('btn-create-text');
+                    btn.disabled = true; txt.textContent = t('btnCreating');
+
+                    try {
+                        const code = generateShortCode();
+                        const ownerKey = generateOwnerKey();
+                        const newSpace = {
+                            code, ownerName,
+                            photoData: state.pendingPhotoData || '',
+                            theme: state.selectedTheme,
+                            ownerKey
+                        };
+                        await withTimeout(setDoc(doc(db, 'spaces', code), {
+                            ownerName: newSpace.ownerName,
+                            photoData: newSpace.photoData,
+                            theme: newSpace.theme,
+                            ownerKey: newSpace.ownerKey,
+                            createdAt: serverTimestamp()
+                        }), 10000);
+
+                        saveSingleSpace(newSpace);
+                        sound.playSendWish();
+                        await loadSpaceByCode(code, ownerKey);
+                        showToast(t('toastSpaceCreated'), 'success');
+                    } catch (err) {
+                        const errText = formatFirebaseError(err, 'errCreateFallback');
+                        showErrorBanner(errText); showToast(errText, 'error');
+                    } finally {
+                        btn.disabled = false; txt.textContent = t('btnCreate');
+                    }
+                });
+
+                // Acceso inteligente (código público, URL pública, URL privada o CODE:KEY)
+                document.getElementById('form-join-space').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const raw = document.getElementById('input-join-code').value;
+                    const { code, key } = parseSmartEntry(raw);
+                    if (code) loadSpaceByCode(code, key, Boolean(key));
+                });
+
+                document.getElementById('btn-open-wish-modal').addEventListener('click', openAddWishModal);
+                document.getElementById('input-wish-anon').addEventListener('change', (e) => {
+                    const inp = document.getElementById('input-wish-author');
+                    inp.disabled = e.target.checked;
+                    if (e.target.checked) inp.value = '';
+                });
+                document.getElementById('input-wish-message').addEventListener('input', (e) => {
+                    document.getElementById('wish-char-count').textContent = e.target.value.length;
+                });
+
+                document.getElementById('form-add-wish').addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    if (!state.currentSpace || !db) return;
+                    const isAnon = document.getElementById('input-wish-anon').checked;
+                    const author = isAnon ? t('labelWishAnon') : (document.getElementById('input-wish-author').value.trim() || t('labelWishAnon'));
+                    const message = document.getElementById('input-wish-message').value.trim();
+                    if (!message) return;
+
+                    const btn = document.getElementById('btn-submit-wish');
+                    btn.disabled = true; btn.textContent = t('btnSavingWish');
+                    hideErrorBanner();
+
+                    try {
+                        await withTimeout(addDoc(collection(db, 'spaces', state.currentSpace.code, 'wishes'), {
+                            author, message, symbol: state.selectedWishIcon, opened: false, createdAt: serverTimestamp()
+                        }), 10000);
+                        closeAllModals();
+                        sound.playSendWish();
+                        if (typeof THREE !== 'undefined') spawnBurst(new THREE.Vector3(0, 0.7, 0.7));
+                        showToast(t('toastWishSaved'), 'success');
+                    } catch (err) {
+                        const errText = formatFirebaseError(err, 'errWishFallback');
+                        showErrorBanner(errText); showToast(errText, 'error');
+                    } finally {
+                        btn.disabled = false; btn.textContent = t('btnSubmitWish');
+                    }
+                });
+
+                // Botón directo de respaldo privado para el dueño
+                document.getElementById('btn-copy-private-direct').addEventListener('click', () => {
+                    if (state.currentSpace && state.currentSpace.ownerKey) {
+                        copyText(getPrivateUrl(state.currentSpace.code, state.currentSpace.ownerKey), t('toastCopiedPrivate'));
+                    }
+                });
+
+                // Botón "Repetir lanzamiento" en Pirotecnia
+                document.getElementById('btn-replay-rocket').addEventListener('click', () => {
+                    if (!state.currentReadContext || state.currentReadContext.type !== 'pirotecnia') return;
+                    const ctx = state.currentReadContext;
+                    closeAllModals();
+                    triggerRevealAnimation('pirotecnia', ctx.wish, null, ctx.slotPos, ctx.colorHex, ctx.slotPos);
+                });
+
+                // Compartir
+                document.getElementById('btn-open-share-modal').addEventListener('click', () => {
+                    if (state.currentSpace) openShareModalFor(state.currentSpace, state.isOwner, state.wishes.length);
+                });
+                document.getElementById('btn-share-copy-public').addEventListener('click', () => {
+                    if (state.shareTargetSpace) copyText(getPublicUrl(state.shareTargetSpace.code), t('toastCopiedPublic'));
+                });
+                document.getElementById('btn-share-copy-private').addEventListener('click', () => {
+                    if (state.shareTargetSpace) copyText(getPrivateUrl(state.shareTargetSpace.code, state.shareTargetSpace.ownerKey), t('toastCopiedPrivate'));
+                });
+                document.getElementById('btn-download-story').addEventListener('click', () => {
+                    if (!state.lastStoryDataUrl || !state.shareTargetSpace) return;
+                    const a = document.createElement('a');
+                    a.href = state.lastStoryDataUrl;
+                    a.download = `wishes-2027-${state.shareTargetSpace.code}.png`;
+                    a.click();
+                    showToast(t('toastDownloaded'), 'success');
+                });
+                document.getElementById('btn-native-share-story').addEventListener('click', async () => {
+                    if (!state.lastStoryDataUrl || !state.shareTargetSpace) return;
+                    try {
+                        const res = await fetch(state.lastStoryDataUrl);
+                        const blob = await res.blob();
+                        const file = new File([blob], `wishes-2027-${state.shareTargetSpace.code}.png`, { type: 'image/png' });
+                        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                            await navigator.share({
+                                title: t('spaceTitle')(state.shareTargetSpace.ownerName),
+                                text: t('waShareMsg')(state.shareTargetSpace.ownerName, state.shareTargetSpace.code, getPublicUrl(state.shareTargetSpace.code)),
+                                files: [file]
+                            });
+                        } else {
+                            copyText(getPublicUrl(state.shareTargetSpace.code), t('toastCopyFallback'));
+                        }
+                    } catch (e) {}
+                });
+
+                document.getElementById('btn-go-home').addEventListener('click', () => showView('home'));
+                document.getElementById('btn-guest-create-own').addEventListener('click', () => showView('home'));
+                document.getElementById('btn-close-error-banner').addEventListener('click', hideErrorBanner);
+                document.getElementById('btn-close-read-x').addEventListener('click', () => { sound.playClose(); closeAllModals(); });
+                document.getElementById('btn-close-read-main').addEventListener('click', () => { sound.playClose(); closeAllModals(); });
+                document.querySelectorAll('.close-modal').forEach(b => b.addEventListener('click', closeAllModals));
+            } catch (err) {
+                console.error('UI events init error:', err);
+            }
+        }
+
+        // =========================================================================
+        // 11. ARRANQUE ORDENADO Y BLINDADO
+        // =========================================================================
+        window.onload = function () {
+            initUIEventsSafe();
+            setupAutoAudioUnlock();
+            applyTranslations();
+            setInterval(updateCountdown, 1000);
+            update3DPointerEvents();
+
+            initFirebaseSafe();
+            animate3D();
+
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const spaceParam = params.get('space');
+                const keyParam = params.get('key');
+                if (spaceParam) loadSpaceByCode(spaceParam, keyParam);
+            } catch (e) {}
+        };
+    </script>
+</body>
+</html>
