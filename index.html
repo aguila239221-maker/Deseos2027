@@ -1,4 +1,3 @@
-<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
@@ -766,7 +765,7 @@
                 donate25: 'Una uva', donate50: 'Copa sidra', donate100: 'Botella', donateCustomTop: 'Libre', donateCustom: 'Tú decides',
                 paypalCustom: 'Enviar monto libre por PayPal',
                 paypalAmount: (a) => `Enviar $${a} MXN por PayPal`,
-                tipRead: '💌 Leído', tipOpen: '✨ Abrir', tipSealed: '🔒 Sellado',
+                tipRead: '💌 Leído', tipOpen: '✨ Abrir', tipSealed: '🔒 Sellado', secretSender: 'Deseo secreto',
                 toastPhotoOk: 'Foto lista ✨',
                 toastPhotoErr: 'No se pudo cargar la foto, puedes continuar sin ella.',
                 toastAlreadyHasSpace: 'Ya tienes un espacio activo en este dispositivo.',
@@ -881,7 +880,7 @@
                 donate25: 'One grape', donate50: 'Cider glass', donate100: 'Bottle', donateCustomTop: 'Custom', donateCustom: 'You decide',
                 paypalCustom: 'Send custom amount via PayPal',
                 paypalAmount: (a) => `Send $${a} MXN via PayPal`,
-                tipRead: '💌 Read', tipOpen: '✨ Open', tipSealed: '🔒 Sealed',
+                tipRead: '💌 Read', tipOpen: '✨ Open', tipSealed: '🔒 Sealed', secretSender: 'Secret wish',
                 toastPhotoOk: 'Photo ready ✨',
                 toastPhotoErr: 'Could not load photo, you can continue without it.',
                 toastAlreadyHasSpace: 'You already have an active space on this device.',
@@ -1361,12 +1360,12 @@
         }
 
         function getPublicUrl(code) {
+            const cleanCode = String(code || '').trim().toUpperCase();
             try {
-                if (window.location.protocol === 'blob:' || window.location.protocol === 'about:') return `?space=${encodeURIComponent(code)}`;
-                const url = new URL(window.location.href);
-                url.search = `?space=${encodeURIComponent(code)}`;
-                return url.toString();
-            } catch (e) { return `?space=${encodeURIComponent(code)}`; }
+                if (window.location.protocol === 'blob:' || window.location.protocol === 'about:') return `?space=${encodeURIComponent(cleanCode)}`;
+                const base = `${window.location.origin}${window.location.pathname}`;
+                return `${base}?space=${encodeURIComponent(cleanCode)}`;
+            } catch (e) { return `?space=${encodeURIComponent(cleanCode)}`; }
         }
 
         function getPrivateUrl(code, ownerKey) {
@@ -2058,7 +2057,7 @@
                 document.getElementById('three-container').style.cursor = 'pointer';
                 const { wish } = hoveredObj.userData;
                 document.getElementById('tooltip-icon').textContent = wish?.symbol || '✨';
-                document.getElementById('tooltip-sender').textContent = wish?.author || t('labelWishAnon');
+                document.getElementById('tooltip-sender').textContent = (isUnlocked() && state.isOwner && wish?.opened) ? (wish?.author || t('labelWishAnon')) : t('secretSender');
                 document.getElementById('tooltip-status').textContent = wish?.opened
                     ? t('tipRead')
                     : (isUnlocked() ? t('tipOpen') : t('tipSealed'));
@@ -2310,6 +2309,11 @@
             try {
                 const snap = await withTimeout(getDoc(doc(db, 'spaces', cleanCode)), 10000);
                 if (!snap.exists()) {
+                    const saved = getSavedSingleSpace();
+                    if (saved && saved.code === cleanCode) {
+                        try { localStorage.removeItem(MY_SPACE_KEY); } catch (e) {}
+                        renderHomeOwnerCard();
+                    }
                     showToast(t('toastNotFound')(cleanCode), 'error');
                     return;
                 }
@@ -2328,7 +2332,7 @@
                     if (notifyRecovery && providedKey) showToast(t('toastOwnerRecovered'), 'success');
                 }
 
-                safeUpdateUrl(state.isOwner ? getPrivateUrl(cleanCode, matchedKey) : getPublicUrl(cleanCode));
+                safeUpdateUrl(getPublicUrl(cleanCode));
                 applyTheme(data.theme);
                 renderSpaceHeader();
                 showView('space');
@@ -2442,7 +2446,7 @@
         }
 
         function openSealedModal(wish) {
-            document.getElementById('sealed-wish-author').textContent = `${t('fromPrefix')} ${wish.author || t('labelWishAnon')} ${wish.symbol || '✨'}`;
+            document.getElementById('sealed-wish-author').textContent = `${t('secretSender')} ${wish.symbol || '✨'}`;
             openModal('modal-sealed-wish');
             const card = document.getElementById('sealed-card');
             card.classList.remove('animate-shake');
